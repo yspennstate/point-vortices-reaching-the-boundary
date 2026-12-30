@@ -1,0 +1,690 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,longtable,array,graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Point vortices reaching the boundary of a convex domain},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\title{Point vortices reaching the boundary of a convex domain}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}}}
+\date{December 30, 2026}
+\usepackage{tikz}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study four point vortices with strengths $b,d,1,-1$, where $b,d>0$ and $bd=1$, in a bounded smooth convex planar domain. The strengths $1,1,1,-1$ are included. We prove that at every value of the energy there are solutions with finite maximal time in which the vortices of strengths $b$ and $d$ collide at an interior point, while each of the other two comes arbitrarily close to the boundary and also returns arbitrarily close to the collision point. The two vortices of opposite sign travel as a small dipole. At the wall they separate, run along the boundary and meet again; in the limit this is the pensive billiard of Drivas, Glukhovskiy and Khesin. The proof joins a scattering computation for the dipole with a study of the orbits of this billiard which return to their starting point.
+\end{abstract}
+\noindent\textbf{Keywords.} Point vortices; vortex collapse; collision with the boundary; pensive billiards; conformal radius.
+
+\noindent\textbf{MSC 2020.} 76B47; 70F15; 37C83; 37N10.
+
+\section{Introduction}\label{s:intro}
+
+\leavevmode\phantomsection\label{par:system}%
+Let $\Omega\subset\R^2=\C$ be a bounded domain with $C^\infty$ boundary, and let
+\[
+G(z,w)=-\log\abs{z-w}+\gamma(z,w)
+\]
+be $2\pi$ times its Dirichlet Green function, with regular part $\gamma$. We write $B(z)=\gamma(z,z)$; when $\Omega$ is simply connected, $B$ is the logarithm of the conformal radius \cite{BF}. For point vortices $z_1,\dots,z_N\in\Omega$ with strengths $\Gamma_i\ne0$, the Kirchhoff--Routh energy and, after a rescaling of time, the equations of motion are \cite{Li}
+\begin{equation}\label{e:system}
+H=\frac12\sum_i\Gamma_i^2B(z_i)+\sum_{i<j}\Gamma_i\Gamma_jG(z_i,z_j),\qquad
+\Gamma_i\dot z_i=J\nabla_{z_i}H .
+\end{equation}
+Here $Jw=iw$ is the rotation by $\pi/2$ and the gradient $\nabla_{z_i}$ is identified with a complex number. The usual convention has the opposite sign; it is obtained by a reflection of the plane, which preserves convexity. The energy is conserved, and a solution is unique as long as the points are distinct and in $\Omega$. A solution can stop existing when two vortices meet, or when a vortex approaches $\partial\Omega$.
+
+\subsection{Results}
+\leavevmode\phantomsection\label{par:four}%
+We take four vortices, called $Y,Z,P,W$, with strengths
+\[
+b,\quad d,\quad 1,\quad -1,\qquad b,d>0,\qquad bd=1,\qquad A=b+d.
+\]
+
+\begin{theorem}\label{t:main}
+Let $\Omega$ be a bounded convex domain with $C^\infty$ boundary. There is a nonempty open interval $I\subset\R$, depending only on $\Omega$, with the following property. Let $I_0$ be a compact interval in $I$ and let $H_0\in\R$. For every $B_0\in I_0$ outside a finite set there is a solution of \eqref{e:system} with energy $H_0$, defined on a maximal interval $[0,T)$ with $T<\infty$, and a point $X\in\Omega$ with $B(X)=B_0$, such that the following holds as $t\to T$.
+\begin{enumerate}
+\item $Y(t)\to X$ and $Z(t)\to X$.
+\item For each of $P$ and $W$ the lower limit of the distance to $\partial\Omega$ is $0$, and the lower limit of the distance to $X$ is $0$. In particular neither vortex has a limit.
+\item The limit points of $P$ contain an arc of $\partial\Omega$ with more than one point, the limit points of $W$ contain another, and the two arcs together cover $\partial\Omega$.
+\end{enumerate}
+If $\Omega$ is a disk, $I$ can be the set of all values of $B$ except its maximum, and $X$ can be any point with $B(X)=B_0$.
+\end{theorem}
+
+In particular there are such solutions at every energy, in every bounded smooth convex domain, also for three vortices of strength $1$ and one of strength $-1$.
+
+In words: the two vortices of positive strength $b$ and $d$ collide at $X$, while the pair $P,W$ keeps travelling between the neighbourhood of $X$ and the boundary. The distance to the wall which is reached in a trip tends to zero from trip to trip. The wall is reached only along a sequence of times, so no vortex has a terminal position on $\partial\Omega$. Figure~\ref{f:cycle} shows one trip.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.95,>=stealth]
+\draw[thick] (0,0) ellipse (4 and 2.6);
+\draw[->,thick] (0,1.2) -- (1.97,0.375);
+\draw[thick] (1.97,0.375) -- (3.94,-0.45);
+\draw[thick,->] ({3.8*cos(-10)},{2.45*sin(-10)}) arc[start angle=-10,end angle=80,x radius=3.8,y radius=2.45];
+\draw[thick] ({3.8*cos(80)},{2.45*sin(80)}) arc[start angle=80,end angle=200,x radius=3.8,y radius=2.45];
+\draw[thick,dashed,->] ({3.8*cos(-10)},{2.45*sin(-10)}) arc[start angle=-10,end angle=-95,x radius=3.8,y radius=2.45];
+\draw[thick,dashed] ({3.8*cos(-95)},{2.45*sin(-95)}) arc[start angle=-95,end angle=-160,x radius=3.8,y radius=2.45];
+\draw[->,thick] (-3.76,-0.89) -- (-1.88,0.155);
+\draw[thick] (-1.88,0.155) -- (0,1.2);
+\draw[dashed] (0,1.2) -- (1.75,2.173);
+\draw (0.83,0.853) arc[start angle=-22.7,end angle=29.1,radius=0.9];
+\fill (0,1.2) circle (2pt);
+\node[below] at (0,1.1) {$X$};
+\node at (1.2,1.33) {$\delta$};
+\node at (-1.9,1.75) {$W$};
+\node at (0.7,-2.05) {$P$};
+\node at (0,-0.6) {$\Omega$};
+\end{tikzpicture}
+\caption{One cycle in a domain which is not a disk. The dipole leaves the pair at $X$, reaches the wall and splits: $W$ (solid) runs in the positive direction and $P$ (dashed) in the negative one. They meet again, and the dipole returns to $X$ turned by $\delta$. The encounter with the pair turns it back. The turn is exaggerated.}\label{f:cycle}
+\end{figure}
+
+\subsection{Related work}
+Donati, Godard-Cadillac and Iftimie \cite{DGI} studied collapses of vortices with the boundary. They proved that in the disk and in the half-plane there is none when all strengths are positive, gave necessary conditions in general smooth bounded domains, and wrote that it is not known whether collapses with the boundary exist. By a result of Donati and Godard-Cadillac \cite{DG}, in the form recalled in \cite[Section 1]{DGI}, if no nonempty group of strengths has total zero, then $\liminf\operatorname{dist}(z_i(t),\partial\Omega)=0$ implies $\lim\operatorname{dist}(z_i(t),\partial\Omega)=0$. Donati \cite{D} showed that in bounded domains with $C^{2,\alpha}$ boundary almost every initial condition gives a global solution. There is no collapse with the boundary when all strengths have the same sign, nor for three vortices with arbitrary strengths \cite{Sh}; for the half-plane and the quadrant the statement for three vortices is due to Yang \cite{Y1,Y2}. So at least four vortices of both signs are needed. In the unit disk, four vortices with $1<bd<6/5$ can reach the boundary in finite time \cite{Sh2}. There the dipole $P,W$ is much smaller than the pair $Y,Z$. Theorem~\ref{t:main} concerns all smooth bounded convex domains, at the strengths $bd=1$, at which the dipole stays comparable to the pair; the disk with $bd=1$ is not covered by \cite{Sh2}.
+
+The motion of a small dipole which reaches a wall, splits, runs along the wall on both sides and reunites led Drivas, Glukhovskiy and Khesin \cite{DGK} to the pensive billiard: a billiard in which the ball, on hitting the boundary, travels along it for a distance which depends on the angle of incidence before it leaves at the same angle. For the vortex dipole, with boundary length $L$ and $c$ the cosine of the angle between the incoming velocity and the positively oriented tangent, the distance is
+\begin{equation}\label{e:delay}
+\ell(c)=\frac L2\Bigl(1-\frac{c}{\sqrt{1+c^2}}\Bigr).
+\end{equation}
+The scattering of two vortex pairs in the plane was studied by Eckhardt and Aref \cite{EA}. Collisions of three vortices in the plane are described in \cite{LKZ}, and perturbed versions in \cite{GP}.
+
+\subsection{Method}
+The solutions are built from two pieces which alternate. In the first, the dipole $P,W$ passes close to the pair $Y,Z$. After scaling this is a scattering problem in the plane with one parameter, the ratio $\varepsilon$ of the two sizes, fixed by the energy. Let $g$ be the logarithm of the ratio of the length of $P-W$ after the passage to its length before, and let $\psi$ be the angle by which the direction of motion of the dipole turns. We show that $g$ and $\psi$ can be prescribed independently near the values $(0,\psi_\ast)$ with $\psi_\ast<0$ small (Section~\ref{s:encounter}). In the second piece the dipole goes to the wall and back, which in the limit is one step of the pensive billiard. We show that in a convex domain other than a disk there are points $X$ and, for every small $\delta>0$, a flight from $X$ which returns to $X$ turned by $\delta$. In a disk we use flights which return to $X$ in the initial direction after several visits to the wall; their directions are dense (Section~\ref{s:billiard}). Section~\ref{s:wall} proves that the vortices follow the billiard uniformly as the dipole shrinks. In Section~\ref{s:match} the turn $\psi_\ast$ at the encounter leads from the direction of one return to the launch direction of the next one; outside the disk case $\psi_\ast=-\delta$ and one flight is repeated. We make the size decrease by a fixed factor at each encounter, and match infinitely many pieces with Brouwer's theorem.
+
+The symbols are listed in the \hyperref[app:notation]{table at the end}.
+
+\section{The encounter in the plane}\label{s:encounter}
+
+\leavevmode\phantomsection\label{par:plane}%
+Consider the system \eqref{e:system} for the four vortices in the whole plane, where $G(z,w)=-\log\abs{z-w}$ and $B=0$:
+\[
+\dot z_i=-i\sum_{j\ne i}\frac{\Gamma_j}{\overline{z_i-z_j}} .
+\]
+Fix units in which $\abs{Y-Z}=1$ at time $\tau=0$, let $\varepsilon>0$, and put
+\begin{equation}\label{e:vars}
+k=Y-Z=e^{\xi+i\gamma_0},\quad C=\frac{bY+dZ}{A},\quad V=\frac{P-W}{\varepsilon},\quad
+z=\varepsilon\Bigl(\frac{P+W}2-C\Bigr),
+\end{equation}
+where $\xi$ and $\gamma_0$ are real. Set $p_Y=d/A$, $p_Z=-b/A$, so that $Y=C+p_Yk$ and $Z=C+p_Zk$, and for $j\in\{Y,Z\}$ let $\zeta_j=z-\varepsilon p_jk$ and $D_j=\zeta_j^2-\varepsilon^4V^2/4$. Let $\langle f_j\rangle=(bf_Y+df_Z)/A$. Since $bd=1$,
+\begin{equation}\label{e:means}
+\langle p_j\rangle=0,\qquad\langle p_j^2\rangle=\frac{bd}{A^2}=\frac1{A^2}.
+\end{equation}
+A direct computation gives, with a prime for $d/d\tau$,
+\begin{equation}\label{e:plane}
+\begin{aligned}
+V'&=-A\varepsilon^2\mathcal G, & \mathcal G&=-i\,\overline{V\langle 1/D_j\rangle},\\
+z'&=\frac{i}{\overline V}-iA\varepsilon^2\,\overline{\langle\zeta_j/D_j\rangle}-\varepsilon^4\mathcal G,\\
+\xi'+i\gamma_0'&=-iAe^{-2\xi}+\varepsilon^4\mathcal S, & \mathcal S&=-i\,\frac{\overline k}{k}\,\overline{\Bigl(\frac{V(\zeta_Y+\zeta_Z)}{D_YD_Z}\Bigr)}.
+\end{aligned}
+\end{equation}
+Indeed the velocity which $P$ and $W$ together induce at $j$ is $-i\varepsilon^3\overline{V/D_j}$; its average is $C'=\varepsilon^3\mathcal G$ and its difference gives $\mathcal S$. The first moment $AC+\varepsilon V$ is constant, and the velocity which $P$ and $W$ induce on each other is $i/(\varepsilon\overline V)$ at both points.
+
+We take as data at $\tau=0$
+\begin{equation}\label{e:data}
+\xi=0,\quad\gamma_0=\theta,\quad V=V_0>0,\quad z=-\frac{\alpha}{V_0}+\frac{\varepsilon^2V_0}{2A},
+\end{equation}
+with $\theta\in\R$, a large number $\alpha$, and $V_0$ chosen so that
+\begin{equation}\label{e:energy}
+\log V_0+\sum_{j\in\{Y,Z\}}\Gamma_j\log\left|\frac{\zeta_j-\varepsilon^2V_0/2}{\zeta_j+\varepsilon^2V_0/2}\right|=0 .
+\end{equation}
+Then $H=\log\varepsilon$. The dipole moves upwards, on the left of the pair, at distance about $\alpha/\varepsilon$; we call $\alpha$ the impact parameter and $\theta$ the phase. The encounter is drawn in Figure~\ref{f:encounter}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.95,>=stealth]
+\draw[thick] (-4,-2.05) .. controls (-1,-0.95) and (0.8,-0.45) .. (4,-1.0);
+\draw[thick,->] (-4,-2.05) -- (-3.25,-1.775);
+\draw[thick,->] (3.25,-0.871) -- (4,-1.0);
+\draw[dashed] (-4,-2.05) -- (2.2,0.223);
+\draw[very thick] (-2.63,-1.30) -- (-2.45,-1.79);
+\draw[very thick] (2.55,-0.30) -- (2.69,-1.16);
+\fill (-0.3,0.35) circle (2pt);
+\fill (0.3,0.05) circle (2pt);
+\node[above] at (-0.3,0.4) {$Y$};
+\node[above] at (0.35,0.1) {$Z$};
+\node[below] at (-2.4,-1.85) {$R$};
+\node[below] at (2.75,-1.2) {$Re^{g}$};
+\node at (-3.6,-1.55) {$\beta$};
+\node at (3.7,-0.55) {$\beta+\psi$};
+\end{tikzpicture}
+\caption{The encounter. The dipole $P,W$ (thick segment) comes in with direction $\beta$, passes the pair $Y,Z$ and leaves with direction $\beta+\psi$. The dashed line continues the incoming direction. The length $R$ of $P-W$ changes by the factor $e^g$, and $\psi$ is the turn; here $\psi<0$.}\label{f:encounter}
+\end{figure}
+
+\begin{lemma}\label{l:scatter}
+Fix $E>0$. There are $\alpha_E\ge20$ and $r>0$ with the following properties.
+\begin{enumerate}
+\item For $0\le\varepsilon\le E$, $\alpha\ge\alpha_E$ and $\theta$ near $0$, equation \eqref{e:energy} has a unique root $V_0$ in $[1/2,2]$, the solution of \eqref{e:plane}--\eqref{e:data} exists for all $\tau$, and $\xi\to\xi_\pm$, $V\to V_\pm=e^{\xi_\pm+i\psi_\pm}$ as $\tau\to\pm\infty$. The gain $g=\xi_+-\xi_-$ and the turn $\psi=\psi_+-\psi_-$, with the arguments continued along the solution from $\arg V_0=0$, are odd and even in $\theta$. For every $\alpha_1\ge\alpha_E$ they are real analytic on a neighbourhood of $[0,E]\times[\alpha_1-r,\alpha_1+r]\times[-r,r]$.
+\item Uniformly for $0\le\varepsilon\le E$,
+\begin{equation}\label{e:turn}
+\psi(\varepsilon,\alpha,0)=-\frac{\pi A^2\varepsilon^4}{\alpha^2}+O_E(\alpha^{-3}).
+\end{equation}
+\item For each $\alpha\ge\alpha_E$ the determinant of $\partial(g,\psi)/\partial(\theta,\alpha)$ at $(\varepsilon,\alpha,0)$ vanishes for at most finitely many $\varepsilon\in[0,E]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We solve \eqref{e:energy} for $V_0$, bound the solution for complex data, compute the turn at large impact parameter by residues, and then treat the determinant.
+
+\emph{The root.} For $V_0\in[1/2,2]$ and $\alpha$ large the sum in \eqref{e:energy} and its derivative in $V_0$ are $O_E(1/\alpha)$, as one sees by dividing numerator and denominator by $-\alpha/V_0$. Hence there is a unique root and $V_0=1+O_E(1/\alpha)$; writing the logarithm of the modulus as half the logarithm of the squared modulus shows that it is real analytic, also at $\varepsilon=0$.
+
+\emph{Symmetry.} If $(V,z,k)(\tau)$ solves \eqref{e:plane}, so does $\overline{(V,z,k)(-\tau)}$. Since \eqref{e:energy} is even in $\theta$, the solution with phase $-\theta$ is the conjugate, time-reversed solution with phase $\theta$. This gives the parity of $g$ and $\psi$ once the limits exist.
+
+\leavevmode\phantomsection\label{par:cplx}%
+\emph{Complexification.} Let $\phi=(\theta-\gamma_0)/A$ be a new independent variable. By \eqref{e:plane},
+\[
+\frac{d\phi}{d\tau}=Q=e^{-2\xi}-\frac{\varepsilon^4}{A}\Im\mathcal S,
+\]
+and $\gamma_0=\theta-A\phi$, so that \eqref{e:plane} becomes a system for $(V,z,\xi)$ in $\phi$. To make it holomorphic we give $\overline V$ and $\overline z$ independent names $\widetilde V,\widetilde z$, with their own equations obtained by formal conjugation, put $\overline k=e^{\xi-i(\theta-A\phi)}$ there, and write $\Re\mathcal S$ and $\Im\mathcal S$ as half sum and difference. In \eqref{e:energy} the squared moduli become products of a factor and its formal conjugate. The right side is holomorphic in the unknowns and in $(\varepsilon,\alpha,\theta)$ as long as $Q$ and the denominators do not vanish, and because $\phi$ is real there is no exponential growth in $\phi$. Let $(\varepsilon,\alpha,\theta)$ lie in a small complex neighbourhood of $[0,E]\times[\alpha_1-1,\alpha_1+1]\times[-1,1]$ and put $\Lambda=\alpha_1+\abs\phi$. Assume on some interval of $\phi$ around $0$ that
+\[
+\abs{V-1},\ \abs{\widetilde V-1},\ \abs\xi\le\delta_0,\qquad
+\abs{z+\alpha-i\phi},\ \abs{\widetilde z+\alpha+i\phi}\le\Lambda/4 .
+\]
+For small $\delta_0$ and large $\alpha_1$ each factor $\zeta_j\pm\varepsilon^2V/2$ and its conjugate then has modulus at least $\Lambda/4$, so that $\mathcal G=O_E(\Lambda^{-2})$, $\mathcal S=O_E(\Lambda^{-3})$, and the same for the conjugate expressions; also $\abs{Q-1}<1/2$. Integration gives $\abs{V-1}+\abs{\widetilde V-1}=O_E(1/\alpha_1)$ and $\xi=O_E(\alpha_1^{-2})$. Then $Q=1+O_E(\alpha_1^{-2})$ and $dz/d\phi=i+O_E(1/\alpha_1)$, so $z+\alpha-i\phi=O_E(1+\abs\phi/\alpha_1)$. These bounds are better than the assumed ones, so they hold for all $\phi$. The integrals converge at both ends, uniformly in the parameters; hence $V$, $\widetilde V$, $\xi$ have limits which are holomorphic, with errors $O_E(\Lambda^{-1})$ for $V$ and $O_E(\Lambda^{-2})$ for $\xi$. For real parameters $Q$ lies between $1/2$ and $3/2$, so the two ends are $\tau=\pm\infty$. There the cross terms in the energy vanish, and $H=-bd\,\xi+\log(\varepsilon\abs V)+o(1)=\log\varepsilon$ gives $\abs{V_\pm}=e^{\xi_\pm}$. This proves (1).
+
+\leavevmode\phantomsection\label{par:large}%
+\emph{The turn at large impact.} Take real data, $\theta=0$, $T_\ast=\overline z$, $\Lambda=\alpha+\abs\tau$ and $z_0=-\alpha+i\tau$. The bounds above give $V=1+O_E(1/\alpha)$, $\abs k$ bounded above and below, and $z=z_0+O_E(\Lambda/\alpha)$. Expand \eqref{e:plane} in powers of $1/\Lambda$, using \eqref{e:means}:
+\begin{equation}\label{e:expand}
+\begin{aligned}
+V'&=iA\varepsilon^2\frac{\overline V}{T_\ast^2}+\frac{3i}{A}\varepsilon^4\frac{\overline V\,\overline k^2}{T_\ast^4}+O_E(\varepsilon^5\Lambda^{-4}),\\
+T_\ast'&=-\frac iV+\frac{iA\varepsilon^2}{z}+O_E(\varepsilon^4\Lambda^{-2}).
+\end{aligned}
+\end{equation}
+The second line gives $i/T_\ast^2=V(1/T_\ast)'+iA\varepsilon^2V/(zT_\ast^2)+O(\varepsilon^4\Lambda^{-4})$, hence
+\[
+iA\varepsilon^2\frac{\overline V}{T_\ast^2}=A\varepsilon^2\abs V^2\Bigl(\frac1{T_\ast}\Bigr)'+iA^2\varepsilon^4\frac{\abs V^2}{zT_\ast^2}+O(\varepsilon^6\Lambda^{-4}).
+\]
+We integrate over $\R$, and integrate the first term by parts. There is no boundary term, and $(\abs V^2)'=iA\varepsilon^2(\overline V^2/T_\ast^2-V^2/z^2)+O(\varepsilon^4\Lambda^{-4})$. The result is
+\begin{equation}\label{e:integral}
+\begin{aligned}
+V_+-V_-={}&iA^2\varepsilon^4\int_\R\Bigl(-\frac{\overline V^2}{T_\ast^3}+\frac{V^2}{z^2T_\ast}+\frac{\abs V^2}{zT_\ast^2}\Bigr)d\tau\\
+&+\frac{3i}{A}\varepsilon^4\int_\R\frac{\overline V\,\overline k^2}{T_\ast^4}\,d\tau+E_1,
+\end{aligned}
+\end{equation}
+where $E_1=O_E(\varepsilon^5\alpha^{-3})$. The second integral is $O_E(\alpha^{-3})$. In the first we may replace $V$ by $1$ and $z$ by $z_0$ at the cost of $O_E(\alpha^{-3})$, and with $t=\overline{z_0}=-\alpha-i\tau$,
+\begin{equation}\label{e:residue1}
+\int_\R t^{-3}\,d\tau=0,\qquad
+\int_\R\Bigl(\frac1{z_0^2t}+\frac1{z_0t^2}\Bigr)d\tau=\int_\R\frac{-2\alpha\,d\tau}{(\alpha^2+\tau^2)^2}=-\frac{\pi}{\alpha^2}.
+\end{equation}
+Hence $V_+-V_-=-i\pi A^2\varepsilon^4\alpha^{-2}+O_E(\alpha^{-3})$. Since $V_\pm=1+O_E(1/\alpha)$ and $V_+-V_-=O_E(\alpha^{-2})$, the difference $\log V_+-\log V_-=g+i\psi$ agrees with $V_+-V_-$ up to $O_E(\alpha^{-3})$. This gives \eqref{e:turn}.
+
+\emph{The determinant.} Now fix $\alpha\ge\alpha_E$ and let $\varepsilon\to0$. For fixed $\tau$ we have $z\to z_0$, $V\to1$ and $k\to e^{i(\theta-A\tau)}$, the estimates of the previous step are uniform, and $V_--1=O(\varepsilon^2)$. The errors in \eqref{e:expand} are $O(\varepsilon^5(\alpha+\abs\tau)^{-4})$ and $O(\varepsilon^4(\alpha+\abs\tau)^{-2})$, so $E_1=O(\varepsilon^5)$, and \eqref{e:integral} gives by dominated convergence the coefficient of $\varepsilon^4$. Besides \eqref{e:residue1} it needs, by the residue at the pole $\tau=i\alpha$ of order four,
+\[
+\int_\R\frac{e^{2iA\tau}}{t^4}\,d\tau=\frac{8\pi A^3}{3}e^{-2A\alpha}.
+\]
+Therefore
+\begin{equation}\label{e:fourth}
+g+i\psi=\varepsilon^4\Bigl[-\frac{i\pi A^2}{\alpha^2}+8\pi iA^2e^{-2A\alpha-2i\theta}\Bigr]+O(\varepsilon^5),
+\end{equation}
+pointwise for $\alpha$ and $\theta$ in a real box. By part~(1) both sides are analytic, so \eqref{e:fourth} identifies the Taylor coefficient of order four in $\varepsilon$, which may be differentiated in $\alpha$ and $\theta$. At $\theta=0$,
+\[
+\partial_\theta g=16\pi A^2e^{-2A\alpha}\varepsilon^4+O(\varepsilon^5),\qquad
+\partial_\alpha\psi=\frac{2\pi A^2}{\alpha^3}\bigl(1-8A\alpha^3e^{-2A\alpha}\bigr)\varepsilon^4+O(\varepsilon^5),
+\]
+while $\partial_\alpha g=\partial_\theta\psi=0$ by parity. Since $A=b+1/b\ge2$ and $\alpha\ge20$, we have $e^{2A\alpha}\ge(2A\alpha)^4/24>8A\alpha^3$, so both coefficients are positive. The determinant is therefore an analytic function of $\varepsilon$ near $[0,E]$ which does not vanish identically.
+\end{proof}
+
+\begin{remark}\label{r:inverse}
+By Lemma~\ref{l:scatter}(3) and the inverse function theorem, for every $\varepsilon\in(0,E]$ outside a finite set there are $\eta>0$ and a continuous right inverse $(g,\psi)\mapsto(\hat\alpha,\theta)$ of the scattering map, defined for $\abs g\le4\eta$ and $\abs{\psi-\psi(\varepsilon,\alpha,0)}\le4\eta$, with values near $(\alpha,0)$.
+\end{remark}
+
+\section{Returning flights of the pensive billiard}\label{s:billiard}
+
+\leavevmode\phantomsection\label{par:table}%
+In this section $\Omega$ is a bounded convex domain with $C^\infty$ boundary; the boundary may contain segments. Let $x(s)$ be its positively oriented parametrization by arclength, of period $L$, let $e(s)=x'(s)$, and let $\vartheta(s)$ and $\kappa(s)=\vartheta'(s)\ge0$ be the direction angle of $e(s)$ and the curvature.
+
+\leavevmode\phantomsection\label{par:flight}%
+A flight starts at a point $X\in\Omega$ with unit velocity $v$ and first meets the boundary at $x(s)$. With $c=v\cdot e(s)$ it re-enters at $y=x(t)$, $t=s+\ell(c)$, with the delay \eqref{e:delay}, in the inward unit direction $v'$ with $v'\cdot e(t)=c$. It \emph{returns to $X$ with turn $\delta$} if $X$ lies on the ray from $y$ in the direction $v'$, and the angle of $v'$ equals the angle of $v$ plus $\delta$. We call the return \emph{transverse} if the launch angle of $v$ is a simple zero of
+\begin{equation}\label{e:mu}
+\mu=(X-y)\cdot Jv' .
+\end{equation}
+\leavevmode\phantomsection\label{par:visits}%
+More generally a flight can visit the wall $n_\circ\ge1$ times before it returns. We then require that its chords between consecutive visits do not contain $X$, and $y$, $v'$ in \eqref{e:mu} belong to the last visit.
+
+\begin{proposition}\label{p:return}
+Suppose that $\Omega$ is not a disk. There is a nonempty open interval $I$ such that for every compact interval $I_0\subset I$ there is $\delta_0>0$ with the following property: for every $B_0\in I_0$ and every $\delta\in(0,\delta_0)$ there are a point $X$ with $B(X)=B_0$ and a transverse return to $X$ with turn $\delta$. The points $X$ can be chosen in a compact subset of $\Omega$.
+\end{proposition}
+
+We first record the property of the conformal radius which we use. Strict convexity of the Robin function $-B$ of a convex planar domain is attributed to Caffarelli and Friedman \cite{CF}, see the introduction of \cite{CV}; we include the short argument.
+
+\begin{lemma}\label{l:concave}
+The Hessian of $B$ is negative definite everywhere in $\Omega$. Hence $B$ is strictly concave, has at most one critical point, a maximum, and tends to $-\infty$ at the boundary.
+\end{lemma}
+
+\begin{proof}
+Let $f$ map the unit disk conformally onto $\Omega$. By the smoothness of $\partial\Omega$, $f$ extends smoothly to the closed disk with $f'\ne0$, by the Kellogg--Warschawski theorem \cite{Po}, and $B(f(\zeta))=\log(1-\abs\zeta^2)+\log\abs{f'(\zeta)}$. To compute the Hessian at $f(0)$, apply a similarity so that $f(\zeta)=\zeta+a_2\zeta^2+a_3\zeta^3+\dots$. Inverting the series one finds, for small $u$,
+\[
+B(u)=\Re(2a_2u)-\abs u^2+\Re\bigl((3a_3-4a_2^2)u^2\bigr)+O(\abs u^3),
+\]
+so we have to show that $\abs{3a_3-4a_2^2}<1$. Since $\Omega$ is convex, $\Re(1+\zeta f''(\zeta)/f'(\zeta))$, the derivative of the tangent angle of the boundary with respect to the angle on the circle, is continuous and nonnegative on $\abs\zeta=1$, with mean one. Let $\nu$ be the probability measure on the circle with this density with respect to normalized arclength, and $\chi=e^{-i\theta}$. The Herglotz representation gives $\mathbb E_\nu\chi=a_2=m_1$ and $\mathbb E_\nu\chi^2=3a_3-2a_2^2=m_2$, so that
+\[
+3a_3-4a_2^2=m_2-2m_1^2=\mathbb E_\nu(\chi-m_1)^2-m_1^2 .
+\]
+Now $\abs{\mathbb E_\nu(\chi-m_1)^2}\le\mathbb E_\nu\abs{\chi-m_1}^2=1-\abs{m_1}^2$, with equality only if $\chi-m_1$ lies almost surely on a line through $0$, that is, only if $\nu$ sits on two points. As $\nu$ has a density, the inequality is strict, and $\abs{3a_3-4a_2^2}<1-\abs{m_1}^2+\abs{m_1}^2=1$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p:return}]
+The flights through $X$ are found as maxima of a functional of the two ends of a chord. If the launch points of these maxima do not fill the boundary, a boundary point of that set gives the orbit. If they fill it, the envelope of the returning chords can be a single point only when $\Omega$ is a disk.
+
+\leavevmode\phantomsection\label{par:var}%
+\emph{A variational problem.} The function $\ell$ decreases from $\ell(-1)$ to $\ell(1)$, with $\ell(-c)=L-\ell(c)$ and $m(c)=-\ell'(c)=\frac L2(1+c^2)^{-3/2}>0$. Let $\Pi$ be a primitive of $\ell^{-1}$ on $[\ell(1),\ell(-1)]$; it is strictly concave and symmetric about $L/2$. Maximize
+\[
+F(s,t)=\abs{x(s)-x(t)}+\Pi(t-s),\qquad \ell(1)\le t-s\le\ell(-1),\quad s\in\R/L\mathbb Z .
+\]
+Let $D=\abs{x(s)-x(t)}$ and $v=(x(s)-x(t))/D$. Then $\partial_tF=-v\cdot e(t)+\ell^{-1}(t-s)$. At $t-s=\ell(1)$ it is $1-v\cdot e(t)\ge0$, with equality only if $v=e(t)$. Then the chord lies on a supporting line, hence on $\partial\Omega$. A boundary segment is shorter than $L/2$, and $\ell(1)<L/2$, so the segment is the arc from $x(s)$ to $x(t)$, on which $e=-v$; a contradiction. In the same way $\partial_tF<0$ at $t-s=\ell(-1)$. So maxima are interior in $t$, and there $\partial_tF=0$ and $\partial_sF=v\cdot e(s)-\ell^{-1}(t-s)=0$, that is,
+\[
+v\cdot e(s)=v\cdot e(t)=c,\qquad t=s+\ell(c),\qquad\abs c<1 .
+\]
+A chord tangent to $\partial\Omega$ at one end lies on a supporting line, so here the chord crosses the interior. Thus a maximum is a periodic flight: it leaves $y=x(t)$ with $v'=v$, hits $x(s)$, and is delayed to $y$.
+
+\leavevmode\phantomsection\label{par:q}%
+Put $q=\sqrt{1-c^2}$, so that $v\cdot Je(s)=-q$ and $v\cdot Je(t)=q$, and write $\kappa_s,\kappa_t$ for the curvatures. At a maximum
+\begin{equation}\label{e:hess}
+F_{ss}=\frac{q^2}D-\kappa_sq-\frac1m,\quad
+F_{tt}=\frac{q^2}D-\kappa_tq-\frac1m,\quad
+F_{st}=\frac{q^2}D+\frac1m>0 .
+\end{equation}
+The Hessian is negative semidefinite and $F_{st}\ne0$, so $F_{ss}<0$ and $F_{tt}<0$.
+
+The velocity angle of $v$ is $\vartheta(s)-\omega$ and that of $v'$ is $\vartheta(t)+\omega$, where $\omega=\arccos c$, so the turn of a flight with data $(s,c)$, $t=s+\ell(c)$, is
+\begin{equation}\label{e:delta}
+\delta=\vartheta(t)-\vartheta(s)+2\omega-2\pi,\qquad\partial_c\delta=-\kappa_tm-\frac2q<0 .
+\end{equation}
+At a maximum $\delta=0$, since $\vartheta(t)-\vartheta(s)$ and $2\omega$ both lie in $(0,2\pi)$. Hence for each $s$ at most one $t$ is a maximum, and near a maximum $(s,\delta)$ are coordinates for flights, with
+\[
+t_\delta=\frac{mq}{2+q\kappa_tm},\qquad\alpha_\delta=-\frac1{2+q\kappa_tm},
+\]
+where $\alpha=\vartheta(s)-\omega$ is the launch angle. Mark on the incoming ray the point $X=x(s)-\lambda v$. Differentiating \eqref{e:mu} at $\delta=0$, where $X-y=(D-\lambda)v$, gives
+\begin{equation}\label{e:lambdastar}
+\mu_\delta=\lambda-\lambda_\ast,\qquad\lambda_\ast=D-\frac{q^2m+D}{2+q\kappa_tm},\qquad 0<\lambda_\ast<D,
+\end{equation}
+where $\lambda_\ast>0$ is equivalent to $F_{tt}<0$. At $\delta=0$ we have $\mu=(x(s)-y)\cdot Jv$, which does not depend on $\lambda$.
+
+\leavevmode\phantomsection\label{par:S}%
+Let $S$ be the set of $s$ for which some $t$ makes $(s,t)$ a maximum. It is closed and nonempty.
+
+\emph{First case: $S$ is not the whole circle.} Let $s_0$ be a boundary point of $S$. There are $s$ arbitrarily close to $s_0$ with $\mu(s,0)\ne0$: if $\mu(s,0)=0$ for all $s$ near $s_0$, then $v'=v$ is parallel to $x(s)-y$, so $(s,t(s))$ is a curve of critical points of $F$; its critical value is constant and equals the maximum, contradicting the choice of $s_0$. Take $s_n\to s_0$ with $\mu(s_n,0)$ of one sign, and choose $\lambda_0$ near $0$ if the sign is positive and near $D$ if it is negative, so that $\lambda_0-\lambda_\ast$ has the opposite sign. We also need the launch angle to be a simple zero. At fixed $X$ one computes $s_\alpha=\lambda/q$, $c_\alpha=q-\kappa_s\lambda$, $t_\alpha=s_\alpha-mc_\alpha$ and
+\[
+\mu_\alpha=qt_\alpha-(D-\lambda)\Bigl(\kappa_tt_\alpha-\frac{c_\alpha}q\Bigr).
+\]
+At $\lambda=0$ this is $D(1+q\kappa_tm)-mq^2$, and at $\lambda=D$ it is $D(1+q\kappa_sm)-mq^2$; both are positive by \eqref{e:hess}. So $\mu_\alpha\ne0$ for $\lambda_0$ near the chosen end. Along the chord $B$ is strictly concave and tends to $-\infty$ at both ends (Lemma~\ref{l:concave}), so we may also ask that $\partial_\lambda B(x(s_0)-\lambda v)\ne0$ at $\lambda_0$. Let $I$ be a small interval around $B(x(s_0)-\lambda_0v)$. For $B_0\in I$ solve $B(x(s)-\lambda v)=B_0$ for $\lambda=\lambda(s,\delta)$. Since $\mu_\lambda=0$ at $\delta=0$, substituting this $\lambda$ into $\mu$ does not change $\mu(s,0)$ or $\mu_\delta(s,0)$. Solve $\mu=0$ for $\delta=\delta(s)$ near $(s_0,0)$; then $\delta(s_0)=0$ and $\delta(s_n)>0$ by the two signs. By the intermediate value theorem $\delta(s)$ takes every small positive value, uniformly for $B_0$ in a compact subinterval. The return is forward, $X$ stays in a compact subset of $\Omega$, and it is transverse because $\mu_\alpha\ne0$.
+
+\leavevmode\phantomsection\label{par:second}%
+\emph{Second case: every $s$ is in $S$.} Now $t=t(s)$ is a smooth function with $t'=-F_{st}/F_{tt}>0$. Since $F(t,s+L)=F(s,t)$, the reversed chord is also a maximum, so $t(t(s))=s+L$. The velocity angle along this family satisfies $\alpha'=q(1+t')/D>0$, and \eqref{e:hess} turns \eqref{e:lambdastar} into $\lambda_\ast=D/(1+t')=q/\alpha'$. Since $\mu(s,0,\lambda)=0$ for all $s$ and $\lambda$, the function $\mu/\delta$ is smooth, equals $\lambda-\lambda_\ast$ at $\delta=0$, and can be solved for $\lambda$. So the points $X(s,\delta)$ of return extend smoothly to $\delta=0$, with
+\[
+X(s,0)=\mathcal E(s)=x(s)-\lambda_\ast v,\qquad \mathcal E'(s)=u(s)\,v,\qquad
+X_\delta(s,0)\cdot Jv=-\lambda_\ast\alpha_\delta>0,
+\]
+for a smooth function $u$; the second identity holds because the component of $x'=e$ along $Jv$ is $q$, which is cancelled by $\lambda_\ast\alpha'=q$. From $\lambda_\ast=D/(1+t')$ and the reciprocal slope of the reversed chord one checks $\mathcal E(t(s))=\mathcal E(s)$, hence $u(t(s))\,t'(s)=-u(s)$.
+
+\leavevmode\phantomsection\label{par:radial}%
+Suppose $\mathcal E$ is a constant point $O$. Then every chord of the family passes through $O$. Let $\varrho(\varphi)$ be the radial function of $\partial\Omega$ about $O$ and $a=(\log\varrho)'$. The tangential components of the chord direction at its two ends are $a(\varphi)/\sqrt{1+a(\varphi)^2}$ and $-a(\varphi+\pi)/\sqrt{1+a(\varphi+\pi)^2}$. Both equal $c$, so $a(\varphi)=-a(\varphi+\pi)$ and $\varrho(\varphi)\varrho(\varphi+\pi)$ is constant. At a maximum $\varphi_0$ of $\varrho$ the opposite radius is minimal; then the chord length $\varrho(\varphi_0)+\varrho(\varphi_0+\pi)$ is largest and $c=0$, which is the maximum of $\Pi(\ell(c))$. Since $F$ is constant on the family, both terms are maximal for every $\varphi$. Hence $c=0$ everywhere, $\varrho$ is constant and $\Omega$ is a disk, which is excluded.
+
+So $u\not\equiv0$, and it takes both signs. Then $B(\mathcal E(s))$ is not constant. Indeed otherwise $\nabla B(\mathcal E)$ never vanishes, and on a component of $\{u\ne0\}$ we have $\nabla B(\mathcal E)\cdot v=0$, hence
+\[
+u\,D^2B(\mathcal E)[v,v]+\alpha'\,\nabla B(\mathcal E)\cdot Jv=0 .
+\]
+Letting $s$ tend to an end of the component, where $u=0$, gives $\nabla B(\mathcal E)=0$ there, a contradiction. So on some interval the derivative of $B(\mathcal E(s))$ is not zero. There $(s,\delta)\mapsto X(s,\delta)$ has full rank at $\delta=0$. Choose such a point $s_1$, let $I$ be a small interval around $B(\mathcal E(s_1))$, and for $B_0$ in a compact subinterval and small $\delta>0$ solve $B(X(s,\delta))=B_0$ for $s$. It remains to see that the return is transverse. The two lines of the flight and of the return cross with angle $\delta\ne0$. If $\mu_\alpha=0$ at fixed $X$, their intersection point would not move to first order under the variation of $(s,\delta)$ induced by $\alpha$, which is not zero because $\alpha$ is a function of $(s,\delta)$. This contradicts the full rank.
+\end{proof}
+
+\begin{proposition}\label{p:disk}
+Let $\Omega$ be a disk and let $X\in\Omega$ be different from its centre. The launch angles of the transverse returns to $X$ with turn $0$ modulo $2\pi$, with any number of visits, are dense in $\R/2\pi\mathbb Z$.
+\end{proposition}
+\begin{proof}
+\leavevmode\phantomsection\label{par:disk}%
+We may take the unit disk and $X=\varrho_0\in(0,1)$. A flight in the direction $e^{i\alpha}$ which passes through $X$ meets the wall with $c=\varrho_0\sin\alpha$, because $v\cdot Jx$ is constant along a line with direction $v$. All later chords have the same $c$. By \eqref{e:delta} each visit turns the direction by
+\[
+\Theta(c)=\pi\Bigl(1-\frac c{\sqrt{1+c^2}}\Bigr)+2\arccos c-2\pi,\qquad\Theta'<0 .
+\]
+Suppose that $\Theta(c)=2\pi p_\circ/n_\circ$ with coprime integers $p_\circ$ and $n_\circ\ge1$. After $n_\circ$ visits the direction and $c$ are the initial ones, so the flight runs on the initial line and returns to $X$ with turn $0$ modulo $2\pi$. After $j<n_\circ$ visits the direction is $\alpha+2\pi jp_\circ/n_\circ$, and the chord contains $X$ only if the sine of this angle is $\sin\alpha$. This happens only if $\alpha+2\pi jp_\circ/n_\circ\equiv\pi-\alpha$ modulo $2\pi$, and then $n_\circ(\alpha/\pi-\frac12)$ is an integer. Finally, when $X$ is fixed and $\alpha$ varies, $v'\cdot JX-c$ is, up to sign, the distance of $X$ from the last line. So up to sign
+\[
+\mu=\varrho_0\sin\bigl(\alpha+n_\circ\Theta(\varrho_0\sin\alpha)\bigr)-\varrho_0\sin\alpha,\qquad
+\mu_\alpha=n_\circ\,\Theta'(c)\,(\varrho_0\cos\alpha)^2
+\]
+at the returns considered, which is not zero if $\cos\alpha\ne0$.
+
+It remains to see that the angles with $\Theta(c)/(2\pi)=p_\circ/n_\circ$ in lowest terms and $n_\circ(\alpha/\pi-\frac12)\notin\mathbb Z$ are dense. On $\abs\alpha<\pi/2$, and in the same way on the other half circle, $\Theta(\varrho_0\sin\alpha)/(2\pi)$ is a strictly monotone analytic function of $\alpha$. Suppose that some open interval contains no such angle, and let $\alpha/\pi-\frac12=S(\omega)$, $\omega=\Theta/(2\pi)$, be the inverse function on its image. Then $nS(j/n)\in\mathbb Z$ for all fractions $j/n$ in the image, reduced or not. So $n\bigl(S((j+1)/n)-S(j/n)\bigr)$ is an integer. Letting $n\to\infty$ we see that $S'$ has only integer values; it is constant, and $\Theta(\varrho_0\sin\alpha)$ is an affine function of $\alpha$ on the interval, hence on $\abs\alpha<\pi/2$. Its derivative $\Theta'(\varrho_0\sin\alpha)\varrho_0\cos\alpha$ tends to $0$ as $\alpha\to\pi/2$ and is not zero for $\alpha=0$, a contradiction.
+\end{proof}
+
+\begin{figure}[t]\centering
+\includegraphics[width=.92\textwidth]{fig/returns.pdf}
+\caption{Returning flights. Left, in the unit disk, a flight from $X$ which returns in the initial direction after five visits to the wall, with $\Theta(c)=2\pi/5$. Right, in the ellipse with half axes $1$ and $3/4$, a flight (solid) which returns to $X$ (dashed) with turn $\delta=0.2$ after one visit; the curve along the wall is the path of $W$.}\label{f:returns}
+\end{figure}
+
+\section{The dipole at the wall}\label{s:wall}
+
+\leavevmode\phantomsection\label{par:height}%
+From now on $\Omega$ is convex. Put $h(q)=e^{B(q)}/2$. With $x$, $e$, $\kappa$ and $L$ as in Section~\ref{s:billiard} we have the following.
+
+\begin{lemma}\label{l:height}
+The function $h$ is smooth up to $\partial\Omega$, vanishes there, and on $\partial\Omega$ its gradient is the inward unit normal $Je$ and its Hessian is $D^2h=-\kappa\,\mathrm{Id}$.
+\end{lemma}
+
+\begin{proof}
+With $f$ as in Lemma~\ref{l:concave}, $h(f(\zeta))=(1-\abs\zeta^2)\abs{f'(\zeta)}/2$. This gives the smoothness, $h=0$ on $\partial\Omega$ and $\nabla h=Je$ there. Differentiating $h(x(s))=0$ twice gives $D^2h[e,e]=-\kappa$. Differentiating $\abs{\nabla h}^2=1$ along the boundary gives $D^2h[Je,e]=0$. Liouville's equation $\Delta B=-4e^{-2B}$ reads $\Delta h=(\abs{\nabla h}^2-1)/h$. At the boundary numerator and denominator vanish, and comparing their normal derivatives gives $\Delta h=2D^2h[Je,Je]$. Since $\Delta h=D^2h[e,e]+D^2h[Je,Je]$, we get $D^2h[Je,Je]=D^2h[e,e]=-\kappa$.
+\end{proof}
+
+\leavevmode\phantomsection\label{par:section}%
+Fix $X\in\Omega$, $H\in\R$, $\varepsilon=\exp(H-A^2B(X)/2)$, and $\rho>0$ such that the closed disk of radius $2\rho$ about $X$ lies in $\Omega$. Let $\Sigma=\{q:\abs{q-X}=\rho\}$. For a launch angle $\alpha$ let $v=e^{i\alpha}$, let $x(s_\ast)$ be the point where the ray from $X$ in the direction $v$ meets $\partial\Omega$, let $c=v\cdot e(s_\ast)$, $t_\ast=s_\ast+\ell(c)$, and let $v'$ be the inward unit vector at $x(t_\ast)$ with $v'\cdot e(t_\ast)=c$. We assume that the ray from $x(t_\ast)$ in the direction $v'$ meets $\Sigma$ transversely from outside, first at a point $q'$.
+
+\begin{lemma}\label{l:wall}
+Take solutions of energy $H$ such that at time $0$ we have $U_0=\abs{Y-Z}\to0$, $C\to X$, $W\in\Sigma$, $W\to X+\rho v$, $\abs{P-W}/(\varepsilon U_0)\to1$ and $J(P-W)/\abs{P-W}\to v$, and put $\sigma=\varepsilon U_0$. Then there is a first time $t_1>0$ at which $W$ is again on $\Sigma$, and the following holds.
+\begin{enumerate}
+\item $t_1/\sigma\to\mathcal L=\abs{X+\rho v-x(s_\ast)}+\abs{x(t_\ast)-q'}+L/(2\sqrt{1+c^2})$.
+\item $W(t_1)\to q'$, $J(P-W)/\abs{P-W}\to v'$ and $\abs{P-W}/\sigma\to1$ at $t_1$.
+\item On $[0,t_1]$ we have $\abs{Y-Z}=U_0(1+O(\sigma))$ and $C=C(0)+O(\sigma)$, and the continuous argument of $Y-Z$ changes by $-A\varepsilon(\mathcal L+o(1))/U_0$ from $0$ to $t_1$.
+\item Every $x(s)$ with $s\in[s_\ast,t_\ast]$ is a limit of positions of $W$ at times in $[0,t_1]$, and every $x(s)$ with $s\in[t_\ast,s_\ast+L]$ is a limit of positions of $P$.
+\end{enumerate}
+\end{lemma}
+
+\begin{remark}\label{r:visits}
+\leavevmode\phantomsection\label{par:multi}%
+The lemma holds in the same form for flights with $n_\circ$ visits to the wall. For this let $c_i$, $s_i$ and $t_i=s_i+\ell(c_i)$ belong to visit $i$, assume that the chords between consecutive visits do not meet the closed disk of radius $\rho$ about $X$, and let $q'$ and $v'$ belong to the last visit. Then $\mathcal L$ is the total length of the straight pieces outside $\Sigma$ plus the sum of the $L/(2\sqrt{1+c_i^2})$, the time $t_1$ is that of the first return of $W$ to $\Sigma$, and in (4) $s_\ast$ and $t_\ast$ belong to the first visit. The proof is that of the lemma: after one visit the state satisfies the assumptions with which Step 3 below begins, with the direction of the next chord, so that Steps 3 to 8 can be repeated $n_\circ$ times. The constants $K$, $M$, $h_0$ are chosen for all visits together.
+\end{remark}
+
+\leavevmode\phantomsection\label{par:split}%
+The rest of this section proves the lemma. Write $r=P-W$, $R=\abs r$ and $U=\abs{Y-Z}$. With $f$ as above, $P=f(\zeta_1)$ and $W=f(\zeta_2)$, put
+\[
+\mathcal Q=\abs{\zeta_1-\zeta_2}\,\abs{f'(\zeta_1)f'(\zeta_2)}^{1/2},\qquad h_P=h(P),\quad h_W=h(W).
+\]
+Then $G(P,W)=\tfrac12\log(1+4h_Ph_W/\mathcal Q^2)$. Define
+\[
+\mathfrak m^{-2}=\mathcal Q^{-2}+(4h_Ph_W)^{-1},\qquad\varpi=\mathfrak m^2/\mathcal Q^2,\qquad\Phi(q)=bG(Y,q)+dG(Z,q),
+\]
+so that $\Phi$ vanishes on $\partial\Omega$ and
+\begin{equation}\label{e:split}
+H=\log\mathfrak m+E_{\rm in}+\Phi(P)-\Phi(W),\qquad E_{\rm in}=\frac{b^2B(Y)+d^2B(Z)}2+G(Y,Z).
+\end{equation}
+Since $bd=1$ gives $b^2+d^2+2=A^2$, we have $E_{\rm in}=-\log U+A^2B(C)/2+O(U)$. The function $\log(\mathcal Q/R)$ is smooth and symmetric in $P$ and $W$ up to the boundary and vanishes on the diagonal, so it is $O(R^2)$ and its gradient is $O(R)$. Differentiating the definition of $\mathfrak m$ gives
+\[
+d\log\mathfrak m=\varpi\,d\log\mathcal Q+\frac{1-\varpi}2\,(d\log h_P+d\log h_W),
+\]
+and therefore
+\begin{equation}\label{e:PW}
+\begin{aligned}
+\dot P&=\varpi\frac{Jr}{R^2}+(1-\varpi)\frac{J\nabla h(P)}{2h_P}+J\nabla\Phi(P)+O(\varpi R),\\
+\dot W&=\varpi\frac{Jr}{R^2}-(1-\varpi)\frac{J\nabla h(W)}{2h_W}+J\nabla\Phi(W)+O(\varpi R).
+\end{aligned}
+\end{equation}
+
+\leavevmode\phantomsection\label{par:boot}%
+We fix a small number $h_0>0$, call $\{h_W\le h_0\}$ the collar, and fix a constant $M$ which is chosen below. We assume on an interval $[0,t]$ with $t\le M\sigma$ that $U_0/2\le U\le2U_0$, that $\abs{C-X}\le\rho/4$, that $\abs{P-X},\abs{W-X}\ge\rho/2$, and that $\abs{h_P-h_W}\le2\sigma$ whenever $W$ is in the collar.
+
+\emph{Step 1: the size of the dipole.} Since $\Phi(P)$ and $\Phi(W)$ are bounded, \eqref{e:split} shows that $\mathfrak m$ is comparable to $\sigma$. We have $\mathfrak m\le\mathcal Q$, $\mathfrak m^2\le4h_Ph_W$, and at least one of $\mathcal Q^2\le2\mathfrak m^2$ and $4h_Ph_W\le2\mathfrak m^2$. So in the collar either $R=O(\sigma)$ or both heights are $O(\sigma)$. Outside the collar $R=O(\sigma)$: as long as $R$ is small compared with $h_0$ we have $h_P\ge h_0/2$, which excludes the second alternative, and $R$ starts small at $t=0$ and each time $W$ leaves the collar. In all cases $\Phi(P)-\Phi(W)=O(\sigma)$. The same holds for the velocity which $P$ and $W$ induce together at $Y$ or $Z$ and for its derivative, because $\nabla_yG(y,q)$ vanishes for $q\in\partial\Omega$. By \eqref{e:split},
+\[
+\mathfrak m=U\exp\bigl(H-A^2B(C)/2+O(U+\sigma)\bigr).
+\]
+
+\emph{Step 2: the pair.} The logarithmic terms cancel in $\dot C=J(\nabla_YH+\nabla_ZH)/A$, so $\dot C$ is bounded. In $\dot Y-\dot Z$ the singular term is $-(1/b+1/d)J(Y-Z)/U^2$ with $1/b+1/d=A$, and the smooth terms cancel at $Y=Z$. Hence $\dot Y-\dot Z=-AJ(Y-Z)/U^2+O(U)$, so that $\dot U/U=O(1)$ and the argument of $Y-Z$ moves at the rate $-A/U^2+O(1)$. For $t\le M\sigma$ this gives $U=U_0(1+O(\sigma))$ and $C=C(0)+O(\sigma)$, which improves the assumptions, and Step 1 gives $\mathfrak m/\sigma\to1$.
+
+\emph{Step 3: away from the wall.} Where $h_W\ge h_0$ we have $R=O(\sigma)$ and $1-\varpi=\mathfrak m^2/(4h_Ph_W)=O(\sigma^2)$, hence $R=\sigma(1+o(1))$. In $\dot r$ the common singular term cancels, so $\dot r=O(R)$. In the time $\tau=t/\sigma$ the direction of $r$ changes by $O(\sigma)$, and $dW/d\tau=Jr/R+o(1)$. So $W$ moves along a straight line at unit speed: from $X+\rho v$ with velocity $v$ until $h_W=h_0$, which the ray reaches transversely near $x(s_\ast)$ after a time at most $\operatorname{diam}\Omega+1$. There $(h_P-h_W)/\sigma=\nabla h(W)\cdot r/\sigma+O(\sigma)$, and so $(h_W-h_P)/\sigma=c+O(h_0)+o(1)$.
+
+\emph{Step 4: the difference of the heights.} In the collar, \eqref{e:PW} and $\nabla h\cdot J\nabla h=0$ give
+\[
+(h_W-h_P)^{\boldsymbol\cdot}=\varpi\,\frac{(\nabla h(W)-\nabla h(P))\cdot Jr}{R^2}+\bigl[\nabla h\cdot J\nabla\Phi\bigr]_P^W+O(\varpi R),
+\]
+where $[F]_P^W=F(W)-F(P)$. The function $\nabla h\cdot J\nabla\Phi$ vanishes on $\partial\Omega$, hence is $O(h)$. If $R$ is small, we integrate $D^2h$ along the segment $[W,P]$; by Lemma~\ref{l:height} it is a multiple of the identity up to $O(h_P+h_W+R)$, and $r\cdot Jr=0$. So the first term is $\varpi\,O(h_P+h_W+R)$. If $R$ is not small, then $\varpi=O(\sigma^2)$. In both cases $\varpi R\le C\sigma$, and therefore
+\[
+\abs{(h_W-h_P)^{\boldsymbol\cdot}}\le C(h_P+h_W+\sigma),
+\]
+where $C$ does not depend on $h_0$ or $M$. Over a $\tau$-interval of length at most $M$ in the collar, $(h_W-h_P)/\sigma$ therefore changes by at most $O(M(h_0+\sigma))$, and it equals $c+O(Mh_0)+o(1)$. With $c_0=(1+\abs c)/2<1$ we get $\abs{h_W-h_P}\le c_0\sigma$, which improves the last assumption.
+
+\leavevmode\phantomsection\label{par:five}%
+\emph{Step 5: approaching the wall.} Let $K$ be a large constant, depending on $c$, and consider $K\sigma\le h_W\le h_0$. Here $1-\varpi=O(K^{-2})$, so $R=\sigma(1+O(K^{-2})+o(1))$. Since $\nabla h(W)\cdot r=h_P-h_W+O(R^2)$, we have $\abs{\nabla h(W)\cdot r}/R\le c_0\sigma/R+O(R)$, which is less than a constant smaller than $1$. Hence $\abs{\nabla h(W)\cdot Jr}/R\ge c_2>0$. As $\nabla h\cdot J\nabla h=0$, it follows from \eqref{e:PW} that $\abs{dh_W/d\tau}\ge c_2/2$ with a constant sign. So this stage takes a time $O(h_0)$, in which $W$ moves by $O(h_0)$.
+
+\leavevmode\phantomsection\label{par:six}%
+\emph{Step 6: at the wall.} In the layer $h_W\le K\sigma$ we have $h_P\le(K+c_0)\sigma$ and $4h_Ph_W\ge\mathfrak m^2$, so $h_W,h_P\ge\sigma/C_K$ and $1-\varpi\ge1/C_K$, where $C_K$ depends on $K$. Let $s(q)$ be the arclength coordinate of the point of $\partial\Omega$ nearest to $q$, so that $\nabla s=e+O(h)$, and let $\Delta=s(W)-s(P)$, followed continuously. By \eqref{e:PW},
+\[
+\frac{d}{dt}s(W)=\frac{1-\varpi}{2h_W}+O\Bigl(1+\frac\varpi R\Bigr),\qquad
+\dot\Delta=(1-\varpi)\Bigl(\frac1{2h_W}+\frac1{2h_P}\Bigr)+O(1),
+\]
+where the second formula uses $(\nabla s(W)-\nabla s(P))\cdot Jr=O(R^2)$. On entering the layer $h_W$ decreases, which by Step 5 means $e\cdot r<0$, so $\Delta$ is positive and of order $\sigma$. In the layer $1/C_K'\le d\Delta/d\tau\le C_K'$. Moreover $\Delta$ cannot reach $L$: there the two nearest points would coincide, so $R=\abs{h_W-h_P}(1+O(\sigma))\le c_0\sigma(1+o(1))$, while $R\ge\mathfrak m(1-o(1))=\sigma(1-o(1))$. Therefore $W$ leaves the layer after a time at most $LC_K'$, through $h_W=K\sigma$ with $h_W$ increasing. There $R=\sigma(1+O(K^{-2})+o(1))$ and $\Delta=L-O(\sigma)$. The estimates of Step 5 apply again until $h_W=h_0$, and then Step 3. The whole passage takes a time at most $2(\operatorname{diam}\Omega+1)+LC_K'+O(h_0)$ in $\tau$. We take $M=2\operatorname{diam}\Omega+4+LC_K'$, which is therefore never reached. The constants are chosen in the order $K$, $M$, $h_0$, $\sigma$.
+
+\leavevmode\phantomsection\label{par:seven}%
+\emph{Step 7: the limit in the layer.} The solution does not depend on $h_0$, so in the layer $(h_W-h_P)/\sigma\to c$. Where $\Delta\in[\delta_1,L-\delta_1]$, the distance $R$ is bounded below, $\varpi=O(\sigma^2)$ and $4h_Ph_W/\sigma^2\to1$. Hence
+\[
+\frac{h_W}\sigma\to\frac{\sqrt{1+c^2}+c}2,\qquad\frac{h_P}\sigma\to\frac{\sqrt{1+c^2}-c}2,\qquad
+\frac{d\Delta}{d\tau}\to2\sqrt{1+c^2},\qquad\frac{ds(W)}{d\tau}\to\sqrt{1+c^2}-c.
+\]
+The rates are bounded in the whole layer, so the two ends contribute $O(\delta_1)$. The time spent in the layer therefore tends to $L/(2\sqrt{1+c^2})$, and in this time $s(W)$ increases by
+\[
+\frac L2\Bigl(1-\frac c{\sqrt{1+c^2}}\Bigr)=\ell(c).
+\]
+This is the delay law \eqref{e:delay} of \cite{DGK}. On entry $s(W)=s_\ast+O(h_0)$, so on exit $s(W)\to t_\ast$ up to $O(h_0)$, while $s(P)=s(W)-\Delta$ runs through $[t_\ast-L,s_\ast]$. As the heights tend to $0$ and $h_0$ is arbitrary, this gives (4).
+
+\emph{Step 8: leaving the wall.} On the way out, at $h_W=h_0$ the point $W$ is at $x(t_\ast)+O(h_0)+o(1)$, we have $\nabla h(W)\cdot r/R=-c+O(Mh_0)+o(1)$, and $\nabla h(W)\cdot Jr>0$. Hence $Jr/R=ce+\sqrt{1-c^2}\,Je+O(Mh_0)+o(1)$ with $e=e(t_\ast)$, and this vector is $v'$ up to the error. By Step 3 the point $W$ then moves in a straight line and enters $\Sigma$ transversely near $q'$. Since $h_0$ is arbitrary, this gives (1) and (2). Finally (3) follows from Step 2, because
+\[
+\int_0^{t_1}\Bigl(-\frac A{U^2}+O(1)\Bigr)dt=-\frac{A\sigma\mathcal L(1+o(1))}{U_0^2}=-\frac{A\varepsilon(\mathcal L+o(1))}{U_0}.
+\]
+The straight segments do not meet the disk bounded by $\Sigma$ before $t_1$, so all the assumptions were improved and Lemma~\ref{l:wall} is proved. \qed
+
+\section{Matching}\label{s:match}
+
+\leavevmode\phantomsection\label{par:choice}%
+\emph{The data.} Let $I$ be the interval of Proposition~\ref{p:return}, let $I_0$ be a compact interval in $I$, and let $H_0\in\R$. For $B_0\in I_0$ put $\varepsilon=\exp(H_0-A^2B_0/2)$; these numbers lie in a compact subinterval of $(0,E]$ for a suitable $E$. If $\Omega$ is not a disk, there is by \eqref{e:turn} an $\alpha_\ast\ge\alpha_E$ such that $\delta=-\psi(\varepsilon,\alpha_\ast,0)$ lies in $(0,\delta_0)$ for every $B_0\in I_0$, where $\delta_0$ is as in Proposition~\ref{p:return}. If $\Omega$ is a disk, let $I$ be the set of all values of $B$ except the maximum and $\alpha_\ast=\alpha_E$. By Lemma~\ref{l:scatter}(3), after leaving out finitely many $B_0$ we may use Remark~\ref{r:inverse} at $(\varepsilon,\alpha_\ast)$. Fix such a $B_0$, let $\psi_\ast=\psi(\varepsilon,\alpha_\ast,0)$, and let $\eta<1/8$ be as in this remark.
+
+\leavevmode\phantomsection\label{par:seq}%
+We choose a point $X$ with $B(X)=B_0$, a finite set of transverse returns to $X$, and a sequence $\mathfrak r_1,\mathfrak r_2,\dots$ of elements of this set. Let $\alpha^{(j)}$ and $\beta^{(j)}$ be the launch angle and the angle of the returning velocity of $\mathfrak r_j$. We require that
+\begin{equation}\label{e:seq}
+\alpha^{(j)}-\beta^{(j-1)}\ \text{has distance at most}\ \eta\ \text{from}\ \psi_\ast+2\pi\mathbb Z\qquad(j\ge2).
+\end{equation}
+If $\Omega$ is not a disk, take the return of Proposition~\ref{p:return} with turn $\delta=-\psi_\ast$ and repeat it; the distance in \eqref{e:seq} is then $0$. If $\Omega$ is a disk, let $X$ be any point with $B(X)=B_0$. It is not the centre, and by Proposition~\ref{p:disk} there are finitely many transverse returns with $\alpha=\beta$ modulo $2\pi$ whose launch angles meet every interval of length $\eta$. So $\mathfrak r_j$ can be chosen successively. In both cases choose $\rho$ and $\Sigma$ as in Section~\ref{s:wall}, for all returns of the finite set.
+
+\begin{lemma}\label{l:inner}
+Let $u_\pm>0$, let $\abs{\log(u_+/u_-)}\le4\eta$, let $\alpha-\beta$ have distance at most $4\eta$ from $\psi_\ast+2\pi\mathbb Z$, and let $X_c$ be close to $X$. For small $u_\pm$ there is a solution of \eqref{e:system} with energy $H_0$, depending continuously on these five data, such that $C=X_c$ at time $0$, and there are times $t_-<0<t_+$ at which $W$ enters and leaves the disk bounded by $\Sigma$. As $u_\pm\to0$ and $X_c\to X$, uniformly in the other data:
+\begin{enumerate}
+\item $\abs{Y-Z}=u_\pm(1+o(1))$ and $\abs{P-W}=\varepsilon u_\pm(1+o(1))$ at $t_\pm$.
+\item $W(t_-)\to X-\rho e^{i\beta}$ and $W(t_+)\to X+\rho e^{i\alpha}$, and $J(P-W)/\abs{P-W}$ tends to $e^{i\beta}$ at $t_-$ and to $e^{i\alpha}$ at $t_+$.
+\item $\abs{t_\pm}=\varepsilon u_\pm(\rho+o(1))$, and $\arg(Y-Z)$ equals $\theta+A\varepsilon(\rho+o(1))/u_-$ at $t_-$ and $\theta-A\varepsilon(\rho+o(1))/u_+$ at $t_+$, where $\theta$ is bounded and depends continuously on the data.
+\item On $[t_-,t_+]$ the lengths $\abs{Y-Z}$ and $\abs{P-W}$ are $O(u_-+u_+)$ and $C=X_c+O(u_-+u_+)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We have $H=H_{\rm pl}+\frac12\sum_{i,j}\Gamma_i\Gamma_j\gamma(z_i,z_j)$, where $H_{\rm pl}$ is the energy in the plane. So each vortex moves with its plane velocity plus $J\nabla\Psi(z_i)$, where $\nabla\Psi(q)=\sum_j\Gamma_j\nabla_1\gamma(q,z_j)$ is one smooth field for all four.
+
+Put $g=\log(u_+/u_-)$ and let $\psi$ be the number in $\alpha-\beta+2\pi\mathbb Z$ within $4\eta$ of $\psi_\ast$. Let $(\hat\alpha,\theta_0)$ be given by Remark~\ref{r:inverse}, with the plane solution of data $(\hat\alpha,\theta_0)$ and its limits $V_\pm$. Then $\varsigma=u_-/\abs{V_-}=u_+/\abs{V_+}$. Let $\nu=-ie^{i\beta}\abs{V_-}/V_-$. At time $0$ take $C=X_c$ and
+\[
+Y-Z=\varsigma\nu e^{i\theta_0},\quad P-W=\varepsilon\varsigma\nu V_0,\quad\frac{P+W}2-C=\frac{\varsigma\nu}\varepsilon\Bigl(-\frac{\hat\alpha}{V_0}+\frac{\varepsilon^2V_0}{2A}\Bigr),
+\]
+where $V_0$ is now chosen so that the energy is $H_0$. Since $bd=1$, the plane energy of these data is $\log\varepsilon$ plus the left side of \eqref{e:energy}, and the regular part equals $A^2B(X_c)/2+O(\varsigma)$. So the equation for $V_0$ is \eqref{e:energy} with right side $A^2(B(X)-B(X_c))/2+O(\varsigma)$, and it has a root near the plane one.
+
+Measure lengths in units of $\varsigma$ and time in units of $\varsigma^2$. The plane equations are reproduced, with extra terms from $\nabla\Psi$: of size $O(\varsigma^2\abs V)$ in $V'$, $O(\varsigma^2)$ in $\xi'+i\gamma_0'$, and $O(\varsigma^2(\hat\alpha+\abs\phi))$ in $z'$. On a range $\abs\phi\le M_1/\varsigma$ their integrals are $O(\varsigma)$, $O(\varsigma)$ and $O(\varsigma(\hat\alpha+\abs\phi))$, so the estimates in the proof of Lemma~\ref{l:scatter}(1) still close. Hence on bounded sets of $\phi$ the solution converges to the plane solution, and for large $\abs\phi$ we have $V=V_\pm+o(1)$ and $z=iV_\pm\phi+o(\abs\phi)$. Also $\frac d{dt}(AC+P-W)=J\sum_i\Gamma_i\nabla\Psi(z_i)$ is bounded and the physical time in question is $O(\varsigma)$, so $C=X_c+O(\varsigma)$. By the choice of $\nu$, the midpoint of $P,W$ is therefore at $X+e^{i\beta}\abs{V_-}\varsigma\phi/\varepsilon+o(1)$ for $\phi<0$ and at $X+e^{i\alpha}\abs{V_+}\varsigma\phi/\varepsilon+o(1)$ for $\phi>0$. So $W$ crosses $\Sigma$, transversely, when $\abs\phi=\varepsilon\rho(1+o(1))/u_\pm$. Since $d\tau/d\phi\to\abs{V_\pm}^2$, we get (3), using $\gamma_0=\theta_0-A\phi$ and $\theta=\arg\nu+\theta_0$. The other statements follow from $\abs{Y-Z}=\varsigma e^\xi$, $\abs{P-W}=\varepsilon\varsigma\abs V$ and $J(P-W)/\abs{P-W}=i\nu V/\abs V$. Continuity in the data follows from that of the right inverse and of the root, and from the transversality.
+\end{proof}
+
+\leavevmode\phantomsection\label{par:chain}%
+\emph{The chain.} Put $w_j=e^{-j\eta/2}$. We join encounters $j=N,\dots,n+1$, with $N$ large, by flights $j=N,\dots,n$; flight $j$ leads from encounter $j$ to encounter $j+1$. The unknowns are $\chi_j=(\xi_j^+,\xi_j^-,\alpha_j,\beta_j)$ near $\chi_\ast^{(j)}=(0,0,\alpha^{(j)},\beta^{(j)})$, with $\chi_{N-1}=\chi_\ast^{(N-1)}$ and $\chi_{n+1}=\chi_\ast^{(n+1)}$, and the centres $X_j$, with $X_{n+1}=X$. Encounter $j$ is given by Lemma~\ref{l:inner} with the data
+\[
+u_-=w_{j-1}e^{\xi_{j-1}^-},\quad u_+=w_je^{\xi_j^+},\quad\beta=\beta_{j-1},\quad\alpha=\alpha_j,\quad X_c=X_j .
+\]
+So $w_je^{\xi_j^+}$ is the size of the pair leaving encounter $j$, and $w_je^{\xi^-_j}$ the size arriving at encounter $j+1$. We require $\abs{\chi_j-\chi_\ast^{(j)}}\le r_0<\eta/4$ and $\abs{X_j-X}\le K_1w_j$; then the conditions of Lemma~\ref{l:inner} hold, by \eqref{e:seq}. Flight $j$ starts from encounter $j$ at its time $t_+$ and is given by Lemma~\ref{l:wall} and Remark~\ref{r:visits} with $\alpha=\alpha_j$ and with the number of visits of $\mathfrak r_j$.
+
+A state of energy $H_0$ with $W\in\Sigma$ and small $\abs{P-W}$ is determined by $\abs{Y-Z}$, $\arg(X-W)$, $\arg J(P-W)$, $\arg(Y-Z)$ and $C$, because at fixed values of these the energy is increasing in $\abs{P-W}$. So flight $j$ ends in the state from which encounter $j+1$ starts at its time $t_-$ if these six real quantities agree. \leavevmode\phantomsection\label{par:quant}%
+For one of the finitely many returns, with launch angle $\alpha_0$ and returning angle $\beta_0$, and for $\alpha$ near $\alpha_0$, let $q(\alpha)$ be the point $q'$ of Section~\ref{s:wall}, $b_1(\alpha)$ the angle of $v'$, $\mathcal L(\alpha)$ the number in Lemma~\ref{l:wall}(1), and $p(\alpha)=\arg(X-q(\alpha))$. The return passes through $X$, so $p(\alpha_0)=b_1(\alpha_0)=\beta_0$. In \eqref{e:mu} we have $\mu=\rho\sin(p-b_1)$, so transversality says that $(p-b_1)'(\alpha_0)\ne0$. The functions $q$, $b_1$, $p$, $\mathcal L$ and the quantities $D_\ast$, $F$, $M_0$ below depend on the return; in the equations for flight $j$ they belong to $\mathfrak r_j$.
+
+The first three quantities give
+\[
+\xi_j^+-\xi_j^-+o(1)=0,\qquad p(\alpha_j)-\beta_j+o(1)=0,\qquad b_1(\alpha_j)-\beta_j+o(1)=0,
+\]
+where $o(1)$ is as $j\to\infty$. \leavevmode\phantomsection\label{par:argyz}%
+For the argument of $Y-Z$, Lemmas~\ref{l:inner}(3) and \ref{l:wall}(3) show that we need, for some integer $k_j$,
+\[
+\theta_{j+1}+\frac{A\varepsilon(\rho+o(1))}{w_je^{\xi_j^-}}=\theta_j-\frac{A\varepsilon(\rho+\mathcal L(\alpha_j)+o(1))}{w_je^{\xi_j^+}}+2\pi k_j,
+\]
+where $\theta_j$ is the number $\theta$ of encounter $j$. Let $D_\ast=2\rho+\mathcal L(\alpha_0)$ and choose $k_j$, independently of the unknowns, with $\abs{2\pi k_jw_j/(A\varepsilon)-D_\ast}\le\pi w_j/(A\varepsilon)$. Multiplying by $w_j/(A\varepsilon)$, the condition becomes
+\[
+(\rho+\mathcal L(\alpha_j))e^{-\xi_j^+}+\rho e^{-\xi_j^-}-D_\ast+o(1)=0 .
+\]
+The last two quantities give $X_j-X_{j+1}+e_j=0$ with $\abs{e_j}\le C_2w_j$, where $C_2$ does not depend on $K_1$, by Lemmas~\ref{l:inner}(4) and \ref{l:wall}(3).
+
+\leavevmode\phantomsection\label{par:solve}%
+\emph{Solving the equations.} The first four equations read $F(\chi_j)+E_j=0$, where $E_j\to0$ uniformly in $n$ and in the unknowns, $E_j$ depends continuously on them, and
+\begin{equation}\label{e:F}
+F(\chi)=\bigl(\xi^+-\xi^-,\ p(\alpha)-\beta,\ b_1(\alpha)-\beta,\ (\rho+\mathcal L(\alpha))e^{-\xi^+}+\rho e^{-\xi^-}-D_\ast\bigr).
+\end{equation}
+Here $F(\chi_\ast)=0$ for $\chi_\ast=(0,0,\alpha_0,\beta_0)$, and $DF(\chi_\ast)$ is invertible: if the derivative vanishes on a vector, the second and third rows give $d\alpha=d\beta=0$, the first gives $d\xi^+=d\xi^-$, and the fourth then gives $D_\ast\,d\xi^+=0$. Let $M_0=DF(\chi_\ast)^{-1}$, and take $r_0$ so small that $\abs{\chi-\chi_\ast-M_0F(\chi)}\le\abs{\chi-\chi_\ast}/2$ for $\abs{\chi-\chi_\ast}\le r_0$, for all returns of the finite set. Take $K_1\ge C_2/(1-e^{-\eta/2})$ and then $N$ large. The map
+\[
+\chi_j\mapsto\chi_j-M_0\bigl(F(\chi_j)+E_j\bigr),\qquad X_j\mapsto X_{j+1}-e_j\qquad(N\le j\le n)
+\]
+sends the product of the balls and disks into itself, because $\abs{M_0E_j}\le r_0/2$ and $K_1w_{j+1}+C_2w_j\le K_1w_j$. By Brouwer's theorem it has a fixed point, which solves all the equations. The encounters and flights then fit together into one solution.
+
+\emph{The limit.} Let $n\to\infty$ and pass to a subsequence along which every $\chi_j$ and $X_j$ converges. The limit solves the equations for all $j\ge N$, and $\abs{\chi_j-\chi_\ast^{(j)}}\le2\abs{M_0E_j}\to0$. Shift time so that the solution starts at $t=0$.
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Encounter $j$ and flight $j$ take times $O(w_j)$, so the total time $T$ is finite. On them $\abs{Y-Z}=O(w_j)$ and $C=X+O(w_j)$. Hence $Y,Z\to X$ as $t\to T$, and the solution cannot be continued. In the middle of encounter $j$ the points $P,W$ are within $o(1)$ of $X$. By Lemma~\ref{l:inner} this gives $\liminf\abs{P-X}=\liminf\abs{W-X}=0$. In flight $j$ both come within $O(w_j)$ of $\partial\Omega$. One of the finitely many returns occurs infinitely often in the sequence $\mathfrak r_j$. Since $\alpha_j-\alpha^{(j)}\to0$, Lemma~\ref{l:wall}(4) shows that the limit points of $W$ contain the arc from $x(s_\ast)$ to $x(t_\ast)$ belonging to the first visit of this return, and those of $P$ the complementary arc. Both arcs have positive length because $0<\ell(c)<L$. The energy is $H_0$ and $B(X)=B_0$, and only finitely many values of $B_0$ were left out.
+\end{proof}
+
+\section*{Open problems}
+
+\emph{Domains which are not convex.} The concavity of $B$, the variational problem of Section~\ref{s:billiard} and the integration of $D^2h$ along the segment $[W,P]$ use convexity. Is there a collapse with the boundary at $bd=1$ in every smooth bounded domain? Without concavity one needs another way to obtain a transverse return with small turn.
+
+\emph{Other strengths.} For $bd\ne1$ the length of the dipole behaves like $\abs{Y-Z}^{bd}$ and the ratio $\varepsilon$ tends to $0$ or to infinity. The turn at the encounter then tends to zero and cannot cancel a fixed turn $\delta$ of the billiard. In the disk the range $1<bd<6/5$ is handled by the rotational symmetry \cite{Sh2}. A chain with $\delta_j\to0$ would need returns which converge to a periodic flight.
+
+\emph{Convergence to the boundary.} Here $P$ and $W$ only come arbitrarily close to $\partial\Omega$. Can a vortex converge to a point of the boundary in finite time? Necessary conditions are given in \cite{DGI}. Our vortices reaching the wall have total strength zero, which is why the dichotomy of \cite{DG} does not apply to them.
+
+\emph{The set of initial conditions.} These solutions start in a set of measure zero \cite{D}. What is its Hausdorff dimension? The fixed point argument gives existence only, and a count of dimension needs estimates for the derivatives of the passage along the wall.
+
+\emph{The collision point.} The theorem gives points $X$ with $B(X)$ in an interval, apart from finitely many values. Which points of $\Omega$ can be the collision point? In a disk, at a given energy, every point works except the centre and the points on a family of circles about it, of which only finitely many meet a given compact subset of the disk without its centre. In other domains the limitation comes from Proposition~\ref{p:return}, which uses one endpoint of the set of maximal flights or one regular value of an envelope.
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo}, a research memory that Claude and Codex agents have built, and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}. The research atlas of Math Brain is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Code and data availability}
+\begin{sloppypar}
+The source and PDF of this paper are at \url{https://github.com/yspennstate/point-vortices-reaching-the-boundary}. Math Brain is described at \url{https://github.com/yspennstate/math-brain-public}. The proofs do not rely on computer calculation.
+\end{sloppypar}
+
+\section*{Funding}
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI proving mathematical problems. The author chose the research direction, asked for the work and directed it. OpenAI Codex agents proposed Theorem~\ref{t:main} and the construction which alternates a scattering of the dipole with a flight of the pensive billiard, they wrote out a proof, and they tested parts of the construction by numerical integration. A Claude Sonnet 5.6 (Anthropic) agent checked that proof. A second Claude Sonnet 5.6 agent then recomputed the steps, proved Lemma~\ref{l:height} on the boundary height, gave the estimates of Lemma~\ref{l:wall} for the passage along the wall, simplified the choice of the impact parameter in Section~\ref{s:match}, and wrote the text for domains other than disks. Codex agents also wrote the proof for flights with several visits to the wall in the disk. A Claude Opus 5.6 agent checked all proofs, wrote the proof of Proposition~\ref{p:disk} in the present form, joined the two cases in Section~\ref{s:match}, tested the formulas of Proposition~\ref{p:disk} numerically and drew Figure~\ref{f:returns}. No step of the proof rests on a computer calculation, and the theorem has not been formally verified. The agents used Math Brain~\cite{MathBrainRepo,MathBrainPaper} to keep notes and intermediate results and the Brain framework~\cite{BrainFramework} to organize their work.
+
+The paper rests on work of others. The wall law of a small vortex dipole and the pensive billiard are due to Drivas, Glukhovskiy and Khesin~\cite{DGK}; the billiard of Sections~\ref{s:billiard} and \ref{s:wall} is theirs. The question of collapses of vortices with the boundary was raised by Donati, Godard-Cadillac and Iftimie~\cite{DGI}, building on the estimates of Donati and Godard-Cadillac~\cite{DG}. The convexity of the Robin function of a convex domain goes back to Caffarelli and Friedman~\cite{CF}. The scattering of vortex pairs in the plane was studied by Eckhardt and Aref~\cite{EA}. The new statement is Theorem~\ref{t:main} with the construction which proves it. The author takes full responsibility for the content of the paper.
+
+\begin{thebibliography}{99}
+\bibitem{BF} \raggedright C. Bandle and M. Flucher, Harmonic radius and concentration of energy; hyperbolic radius and Liouville's equations $\Delta U=e^U$ and $\Delta U=U^{(n+2)/(n-2)}$, SIAM Rev. 38 (1996), 191--238. doi:10.1137/1038039
+\bibitem{CF} \raggedright L. A. Caffarelli and A. Friedman, Convexity of solutions of semilinear elliptic equations, Duke Math. J. 52 (1985), 431--456. doi:10.1215/s0012-7094-85-05221-4
+\bibitem{D} \raggedright M.~Donati, \emph{Two-dimensional point vortex dynamics in bounded domains: global existence for almost every initial data}, SIAM J. Math. Anal. \textbf{54} (2022), 79--113. \url{https://doi.org/10.1137/21M1413213}, \url{https://arxiv.org/abs/2106.08288}
+\bibitem{DG} \raggedright M.~Donati and L.~Godard-Cadillac, \emph{H\"older regularity for collapses of point vortices}, Nonlinearity \textbf{36} (2023), 5773. \url{https://doi.org/10.1088/1361-6544/acf7a4}, \url{https://arxiv.org/abs/2111.14230}
+\bibitem{DGI} \raggedright M.~Donati, L.~Godard-Cadillac and D.~Iftimie, \emph{On the dynamics of point vortices with positive intensities collapsing with the boundary}, Physica D \textbf{470} (2024), 134402. \url{https://doi.org/10.1016/j.physd.2024.134402}, \url{https://arxiv.org/abs/2403.17900}
+\bibitem{DGK} \raggedright T. D. Drivas, D. Glukhovskiy and B. Khesin, Pensive billiards, point vortices, and the silver ratio, Forum Math. Sigma 13 (2025), e171. doi:10.1017/fms.2025.10119, arXiv:2408.03279
+\bibitem{EA} \raggedright B. Eckhardt and H. Aref, Integrable and chaotic motions of four vortices II. Collision dynamics of vortex pairs, Philos. Trans. Roy. Soc. London Ser. A 326 (1988), 655--696. doi:10.1098/rsta.1988.0117
+\bibitem{GP} \raggedright F.~Grotto and U.~Pappalettera, \emph{Burst of point vortices and non-uniqueness of 2D Euler equations}, Arch. Rational Mech. Anal. \textbf{245} (2022), 89--125. \url{https://doi.org/10.1007/s00205-022-01784-2}
+\bibitem{LKZ} \raggedright X.~Leoncini, L.~Kuznetsov and G.~M.~Zaslavsky, \emph{Motion of three vortices near collapse}, Phys. Fluids \textbf{12} (2000), 1911. \url{https://doi.org/10.1063/1.870440}
+\bibitem{CV} \raggedright X. Liang and W. Wang, Convexity of inverse spectral Green kernels and nondegeneracy of Robin centers in convex domains, 2026. arXiv:2609.29288
+\bibitem{Li} \raggedright C. C. Lin, On the motion of vortices in two dimensions. I. Existence of the Kirchhoff--Routh function, Proc. Nat. Acad. Sci. U.S.A. 27 (1941), 570--575. doi:10.1073/pnas.27.12.570
+\bibitem{Po} \raggedright Ch. Pommerenke, Boundary behaviour of conformal maps, Grundlehren der mathematischen Wissenschaften, Springer, 1992. doi:10.1007/978-3-662-02770-7
+\bibitem{Sh} \raggedright Y.~Shmalo, \emph{Point vortices in bounded planar domains: global existence for vortices of the same sign and for three vortices with generic strengths}, 2026. \url{https://doi.org/10.5281/zenodo.25676317}
+\bibitem{Sh2} \raggedright Y. Shmalo, Collapse with the boundary for four point vortices in the disk, 2026. \url{https://doi.org/10.5281/zenodo.25740295}
+\bibitem{Y1} \raggedright C.~Yang, \emph{On the finite-time singularities of point-vortex systems I: the half-plane}, 2026. \url{https://arxiv.org/abs/2611.01014}
+\bibitem{Y2} \raggedright C.~Yang, \emph{On the finite-time singularities of point-vortex systems II: upper right quadrant}, 2026. \url{https://arxiv.org/abs/2611.30946}
+\bibitem{MathBrainRepo} \raggedright Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026, commit \texttt{1c676c4}. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} \raggedright Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}, commit \texttt{c21d1a2}.
+\bibitem{BrainFramework} \raggedright Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026, commit \texttt{f9dc6db}. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{app:notation}
+\begingroup\small\pdflinkmargin=0pt\relax\setlength{\tabcolsep}{9pt}\renewcommand{\arraystretch}{2.0}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}p{0.07\textwidth}p{0.13\textwidth}}
+Symbol & Meaning & Section & Defined in\\ \hline\endhead
+$\Omega$, $\partial\Omega$ & the domain and its boundary & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:system]{p.~\pageref*{par:system}}\\[4pt]
+$G$, $\gamma$ & $2\pi$ times the Dirichlet Green function and its regular part & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:system]{p.~\pageref*{par:system}}\\[4pt]
+$B$ & $B(z)=\gamma(z,z)$, the logarithm of the conformal radius & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:system]{p.~\pageref*{par:system}}\\[4pt]
+$z_i$, $\Gamma_i$, $N$ & positions, strengths and number of vortices (the integer $N$ of the chain is listed below) & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:system]{p.~\pageref*{par:system}}\\[4pt]
+$H$ & the Kirchhoff--Routh energy & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[e:system]{p.~\pageref*{e:system}}\\[4pt]
+$J$ & rotation by $\pi/2$, $Jw=iw$ & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[e:system]{p.~\pageref*{e:system}}\\[4pt]
+$Y$, $Z$, $P$, $W$ & the four vortices and their positions & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:four]{p.~\pageref*{par:four}}\\[4pt]
+$b$, $d$, $A$ & the strengths of $Y$ and $Z$, $bd=1$, and $A=b+d$ & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:four]{p.~\pageref*{par:four}}\\[4pt]
+$I$, $I_0$ & the interval of values of $B$ and a compact interval in it & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[t:main]{p.~\pageref*{t:main}}\\[4pt]
+$H_0$, $B_0$ & the prescribed energy and value of $B$ at the collision point & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[t:main]{p.~\pageref*{t:main}}\\[4pt]
+$X$, $T$ & the collision point and the maximal time & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[t:main]{p.~\pageref*{t:main}}\\[4pt]
+$L$ & length of the boundary & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[e:delay]{p.~\pageref*{e:delay}}\\[4pt]
+$c$ & cosine of the angle between the incoming velocity and the tangent & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[e:delay]{p.~\pageref*{e:delay}}\\[4pt]
+$\ell(c)$ & distance travelled along the boundary & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[e:delay]{p.~\pageref*{e:delay}}\\[4pt]
+$g$, $\psi$ & logarithmic gain of the dipole length and turn of its direction at an encounter & \hyperref[s:encounter]{\S\ref*{s:encounter}} & \hyperref[l:scatter]{p.~\pageref*{l:scatter}}\\[4pt]
+$\psi_\ast$ & the value of the turn which is used & \hyperref[s:match]{\S\ref*{s:match}} & \hyperref[par:choice]{p.~\pageref*{par:choice}}\\[4pt]
+$\varepsilon$ & ratio of the length of the dipole to that of the pair & \hyperref[s:encounter]{\S\ref*{s:encounter}} & \hyperref[e:vars]{p.~\pageref*{e:vars}}\\[4pt]
+$\tau$ & time in the units of the plane problem & \hyperref[s:encounter]{\S\ref*{s:encounter}} & \hyperref[par:plane]{p.~\pageref*{par:plane}}\\[4pt]
+$k$, $\xi$, $\gamma_0$ & vector of the pair, logarithm of its length and its angle & \hyperref[s:encounter]{\S\ref*{s:encounter}} & \hyperref[e:vars]{p.~\pageref*{e:vars}}\\[4pt]
+$C$ & the centre $(bY+dZ)/A$ & \hyperref[s:encounter]{\S\ref*{s:encounter}} & \hyperref[e:vars]{p.~\pageref*{e:vars}}\\[4pt]
+$V$, $z$ & rescaled dipole vector and rescaled position of its midpoint & \hyperref[s:encounter]{\S\ref*{s:encounter}} & \hyperref[e:vars]{p.~\pageref*{e:vars}}\\[4pt]
+$p_Y$, $p_Z$, $p_j$, $\zeta_j$, $D_j$ & coefficients of $Y$ and $Z$ about $C$ and the quantities built from them, $j\in\{Y,Z\}$ & \hyperref[s:encounter]{\S\ref*{s:encounter}} & \hyperref[e:means]{p.~\pageref*{e:means}}\\[4pt]
+$\langle f_j\rangle$ & the mean $(bf_Y+df_Z)/A$ & \hyperref[s:encounter]{\S\ref*{s:encounter}} & \hyperref[e:means]{p.~\pageref*{e:means}}\\[4pt]
+$\mathcal G$, $\mathcal S$ & the velocity terms in the plane equations & \hyperref[s:encounter]{\S\ref*{s:encounter}} & \hyperref[e:plane]{p.~\pageref*{e:plane}}\\[4pt]
+$\theta$, $\alpha$ & phase and impact parameter of the data in the plane & \hyperref[s:encounter]{\S\ref*{s:encounter}} & \hyperref[e:data]{p.~\pageref*{e:data}}\\[4pt]
+$V_0$ & initial value of $V$, fixed by the energy & \hyperref[s:encounter]{\S\ref*{s:encounter}} & \hyperref[e:energy]{p.~\pageref*{e:energy}}\\[4pt]
+$V_\pm$, $\xi_\pm$, $\psi_\pm$ & limits as $\tau\to\pm\infty$ & \hyperref[s:encounter]{\S\ref*{s:encounter}} & \hyperref[l:scatter]{p.~\pageref*{l:scatter}}\\[4pt]
+$E$, $\alpha_E$, $r$ & bound for $\varepsilon$, smallest impact parameter used, and a radius & \hyperref[s:encounter]{\S\ref*{s:encounter}} & \hyperref[l:scatter]{p.~\pageref*{l:scatter}}\\[4pt]
+$\phi$, $Q$ & the variable $(\theta-\gamma_0)/A$ and its rate $d\phi/d\tau$ & \hyperref[s:encounter]{\S\ref*{s:encounter}} & \hyperref[par:cplx]{p.~\pageref*{par:cplx}}\\[4pt]
+$\widetilde V$, $\widetilde z$ & independent holomorphic names for the conjugates & \hyperref[s:encounter]{\S\ref*{s:encounter}} & \hyperref[par:cplx]{p.~\pageref*{par:cplx}}\\[4pt]
+$\Lambda$, $\delta_0$ (Section~\ref*{s:encounter}) & $\alpha_1+\abs\phi$ and the size of the bootstrap box & \hyperref[s:encounter]{\S\ref*{s:encounter}} & \hyperref[par:cplx]{p.~\pageref*{par:cplx}}\\[4pt]
+$T_\ast$, $z_0$ & $\overline z$ and the straight path $-\alpha+i\tau$ & \hyperref[s:encounter]{\S\ref*{s:encounter}} & \hyperref[par:large]{p.~\pageref*{par:large}}\\[4pt]
+$E_1$, $t$ (Section~\ref*{s:encounter}) & the error term and the variable $\overline{z_0}$ in the residue computation & \hyperref[s:encounter]{\S\ref*{s:encounter}} & \hyperref[e:integral]{p.~\pageref*{e:integral}}\\[4pt]
+$\eta$, $\hat\alpha$ & size of the box of the right inverse and the impact parameter it returns & \hyperref[s:encounter]{\S\ref*{s:encounter}} & \hyperref[r:inverse]{p.~\pageref*{r:inverse}}\\[4pt]
+$x(s)$, $e(s)$ & arclength parametrization of the boundary and unit tangent & \hyperref[s:billiard]{\S\ref*{s:billiard}} & \hyperref[par:table]{p.~\pageref*{par:table}}\\[4pt]
+$\vartheta$, $\kappa$ & direction angle of the tangent and curvature & \hyperref[s:billiard]{\S\ref*{s:billiard}} & \hyperref[par:table]{p.~\pageref*{par:table}}\\[4pt]
+$v$, $v'$, $y$, $t$ & launch and re-entry directions, re-entry point and its arclength & \hyperref[s:billiard]{\S\ref*{s:billiard}} & \hyperref[par:flight]{p.~\pageref*{par:flight}}\\[4pt]
+$\delta$ & turn of a returning flight & \hyperref[s:billiard]{\S\ref*{s:billiard}} & \hyperref[par:flight]{p.~\pageref*{par:flight}}\\[4pt]
+$\mu$ & signed distance which vanishes at a return & \hyperref[s:billiard]{\S\ref*{s:billiard}} & \hyperref[e:mu]{p.~\pageref*{e:mu}}\\[4pt]
+$n_\circ$ & number of visits of a flight to the wall before it returns & \hyperref[s:billiard]{\S\ref*{s:billiard}} & \hyperref[par:visits]{p.~\pageref*{par:visits}}\\[4pt]
+$F$, $\Pi$, $D$, $m$ & the functional of the variational problem, a primitive of $\ell^{-1}$, the chord length and $-\ell'$ & \hyperref[s:billiard]{\S\ref*{s:billiard}} & \hyperref[par:var]{p.~\pageref*{par:var}}\\[4pt]
+$q$, $\omega$ & $\sqrt{1-c^2}$ and $\arccos c$ & \hyperref[s:billiard]{\S\ref*{s:billiard}} & \hyperref[par:q]{p.~\pageref*{par:q}}\\[4pt]
+$\kappa_s$, $\kappa_t$, $\alpha$ (Section~\ref*{s:billiard}) & curvatures at the two ends and the launch angle & \hyperref[s:billiard]{\S\ref*{s:billiard}} & \hyperref[par:q]{p.~\pageref*{par:q}}\\[4pt]
+$\lambda$, $\lambda_\ast$ & distance of the point $X$ along the incoming ray and its critical value & \hyperref[s:billiard]{\S\ref*{s:billiard}} & \hyperref[e:lambdastar]{p.~\pageref*{e:lambdastar}}\\[4pt]
+$S$ & set of first points of maxima & \hyperref[s:billiard]{\S\ref*{s:billiard}} & \hyperref[par:S]{p.~\pageref*{par:S}}\\[4pt]
+$s_0$, $s_n$, $\lambda_0$, $s_1$ & the chosen point, the points approaching it and the chosen distance & \hyperref[s:billiard]{\S\ref*{s:billiard}} & \hyperref[par:S]{p.~\pageref*{par:S}}\\[4pt]
+$\mathcal E(s)$, $u(s)$ & envelope of the return points and the factor in its derivative & \hyperref[s:billiard]{\S\ref*{s:billiard}} & \hyperref[par:second]{p.~\pageref*{par:second}}\\[4pt]
+$O$, $\varrho$, $a$, $\varphi$ & the common point of all chords, the radial function about it, $(\log\varrho)'$ and the polar angle & \hyperref[s:billiard]{\S\ref*{s:billiard}} & \hyperref[par:radial]{p.~\pageref*{par:radial}}\\[4pt]
+$\varrho_0$, $\Theta(c)$, $p_\circ$ & distance of $X$ from the centre of the disk, turn of the direction at one visit, and numerator of $\Theta/(2\pi)=p_\circ/n_\circ$ & \hyperref[s:billiard]{\S\ref*{s:billiard}} & \hyperref[par:disk]{p.~\pageref*{par:disk}}\\[4pt]
+$S$, $\omega$ (Proposition~\ref*{p:disk}) & the inverse function used for the density of the angles, and its variable $\Theta/(2\pi)$ & \hyperref[s:billiard]{\S\ref*{s:billiard}} & \hyperref[par:disk]{p.~\pageref*{par:disk}}\\[4pt]
+$f$ & a conformal map of the unit disk onto $\Omega$ & \hyperref[s:billiard]{\S\ref*{s:billiard}} & \hyperref[l:concave]{p.~\pageref*{l:concave}}\\[4pt]
+$\nu$, $\chi$, $m_1$, $m_2$ (Lemma~\ref*{l:concave}) & the measure on the circle from the convexity condition, the variable $e^{-i\theta}$ and two moments & \hyperref[s:billiard]{\S\ref*{s:billiard}} & \hyperref[l:concave]{p.~\pageref*{l:concave}}\\[4pt]
+$h$ & the boundary height $e^{B}/2$ & \hyperref[s:wall]{\S\ref*{s:wall}} & \hyperref[par:height]{p.~\pageref*{par:height}}\\[4pt]
+$\rho$, $\Sigma$ & radius and circle of the section about $X$ & \hyperref[s:wall]{\S\ref*{s:wall}} & \hyperref[par:section]{p.~\pageref*{par:section}}\\[4pt]
+$s_\ast$, $t_\ast$, $q'$ & arclengths where the flight reaches and leaves the wall, and its first return to the section & \hyperref[s:wall]{\S\ref*{s:wall}} & \hyperref[par:section]{p.~\pageref*{par:section}}\\[4pt]
+$c_i$, $s_i$, $t_i$ (Remark~\ref*{r:visits}) & the numbers $c$, $s_\ast$, $t_\ast$ of visit $i$ & \hyperref[s:wall]{\S\ref*{s:wall}} & \hyperref[par:multi]{p.~\pageref*{par:multi}}\\[4pt]
+$U_0$, $\sigma$ & length of the pair at the start of a flight and $\sigma=\varepsilon U_0$ & \hyperref[s:wall]{\S\ref*{s:wall}} & \hyperref[l:wall]{p.~\pageref*{l:wall}}\\[4pt]
+$t_1$, $\mathcal L$ & time of the return to the section and its rescaled limit & \hyperref[s:wall]{\S\ref*{s:wall}} & \hyperref[l:wall]{p.~\pageref*{l:wall}}\\[4pt]
+$r=P-W$, $R$, $U$ (Section~\ref*{s:wall}) & dipole vector, its length, and $U=\abs{Y-Z}$ & \hyperref[s:wall]{\S\ref*{s:wall}} & \hyperref[par:split]{p.~\pageref*{par:split}}\\[4pt]
+$\zeta_1$, $\zeta_2$, $\mathcal Q$ & preimages of $P,W$ in the disk and the conformally normalized distance & \hyperref[s:wall]{\S\ref*{s:wall}} & \hyperref[par:split]{p.~\pageref*{par:split}}\\[4pt]
+$h_P$, $h_W$ & heights of $P$ and $W$ & \hyperref[s:wall]{\S\ref*{s:wall}} & \hyperref[par:split]{p.~\pageref*{par:split}}\\[4pt]
+$\mathfrak m$, $\varpi$ & combined length of the dipole and the weight of its mutual velocity & \hyperref[s:wall]{\S\ref*{s:wall}} & \hyperref[e:split]{p.~\pageref*{e:split}}\\[4pt]
+$\Phi$, $E_{\rm in}$ & potential of the pair and its self energy & \hyperref[s:wall]{\S\ref*{s:wall}} & \hyperref[e:split]{p.~\pageref*{e:split}}\\[4pt]
+$h_0$, $M$, $C$ & height of the collar, length of the time interval and a constant & \hyperref[s:wall]{\S\ref*{s:wall}} & \hyperref[par:boot]{p.~\pageref*{par:boot}}\\[4pt]
+$K$, $c_0$, $c_2$ & constants of the approach to the wall & \hyperref[s:wall]{\S\ref*{s:wall}} & \hyperref[par:five]{p.~\pageref*{par:five}}\\[4pt]
+$s(q)$, $\Delta$ & arclength of the nearest boundary point and $s(W)-s(P)$ & \hyperref[s:wall]{\S\ref*{s:wall}} & \hyperref[par:six]{p.~\pageref*{par:six}}\\[4pt]
+$C_K$, $C_K'$ & constants of the layer at the wall & \hyperref[s:wall]{\S\ref*{s:wall}} & \hyperref[par:six]{p.~\pageref*{par:six}}\\[4pt]
+$\delta_1$ & the part of the layer near its two ends & \hyperref[s:wall]{\S\ref*{s:wall}} & \hyperref[par:seven]{p.~\pageref*{par:seven}}\\[4pt]
+$\alpha_\ast$, $\delta_0$ (Section~\ref*{s:match}) & the fixed impact parameter and the bound for the turn & \hyperref[s:match]{\S\ref*{s:match}} & \hyperref[par:choice]{p.~\pageref*{par:choice}}\\[4pt]
+$\mathfrak r_j$, $\alpha^{(j)}$, $\beta^{(j)}$ & the return used in flight $j$ and its launch and return angles & \hyperref[s:match]{\S\ref*{s:match}} & \hyperref[par:seq]{p.~\pageref*{par:seq}}\\[4pt]
+$\alpha_0$, $\beta_0$ & launch and return angles of one of the returns & \hyperref[s:match]{\S\ref*{s:match}} & \hyperref[par:quant]{p.~\pageref*{par:quant}}\\[4pt]
+$u_-$, $u_+$ & length of the pair before and after an encounter & \hyperref[s:match]{\S\ref*{s:match}} & \hyperref[l:inner]{p.~\pageref*{l:inner}}\\[4pt]
+$\alpha$, $\beta$ (Section~\ref*{s:match}) & outgoing and incoming directions of the dipole at an encounter & \hyperref[s:match]{\S\ref*{s:match}} & \hyperref[l:inner]{p.~\pageref*{l:inner}}\\[4pt]
+$X_c$, $t_\pm$ & centre of an encounter and its entry and exit times & \hyperref[s:match]{\S\ref*{s:match}} & \hyperref[l:inner]{p.~\pageref*{l:inner}}\\[4pt]
+$\Psi$, $H_{\rm pl}$ & the regular field of the domain and the energy in the plane & \hyperref[s:match]{\S\ref*{s:match}} & \hyperref[l:inner]{p.~\pageref*{l:inner}}\\[4pt]
+$\varsigma$, $\nu$, $\theta_0$ & length scale, unit rotation and phase used to build an encounter & \hyperref[s:match]{\S\ref*{s:match}} & \hyperref[l:inner]{p.~\pageref*{l:inner}}\\[4pt]
+$w_j$ & the scale $e^{-j\eta/2}$ of flight $j$ & \hyperref[s:match]{\S\ref*{s:match}} & \hyperref[par:chain]{p.~\pageref*{par:chain}}\\[4pt]
+$\chi_j$, $\chi_\ast^{(j)}$, $\chi_\ast$ & the unknowns $(\xi_j^+,\xi_j^-,\alpha_j,\beta_j)$, the values near which they lie, and such a value for one return & \hyperref[s:match]{\S\ref*{s:match}} & \hyperref[par:chain]{p.~\pageref*{par:chain}}\\[4pt]
+$X_j$ & centre of encounter $j$ & \hyperref[s:match]{\S\ref*{s:match}} & \hyperref[par:chain]{p.~\pageref*{par:chain}}\\[4pt]
+$n$, $N$, $r_0$, $K_1$ & last and first flight, radius of the balls and size of the disks & \hyperref[s:match]{\S\ref*{s:match}} & \hyperref[par:chain]{p.~\pageref*{par:chain}}\\[4pt]
+$q(\alpha)$, $b_1(\alpha)$, $p(\alpha)$, $\mathcal L(\alpha)$ & end point, end direction, polar angle and length of a flight & \hyperref[s:match]{\S\ref*{s:match}} & \hyperref[par:quant]{p.~\pageref*{par:quant}}\\[4pt]
+$\theta_j$, $k_j$ & phase of encounter $j$ and number of turns of the pair & \hyperref[s:match]{\S\ref*{s:match}} & \hyperref[par:argyz]{p.~\pageref*{par:argyz}}\\[4pt]
+$D_\ast$ & limit rescaled length of a cycle & \hyperref[s:match]{\S\ref*{s:match}} & \hyperref[par:argyz]{p.~\pageref*{par:argyz}}\\[4pt]
+$e_j$, $C_2$ & error of the equation for the centres and the constant which bounds it & \hyperref[s:match]{\S\ref*{s:match}} & \hyperref[par:argyz]{p.~\pageref*{par:argyz}}\\[4pt]
+$F(\chi)$, $E_j$, $M_0$ & the matching map, its errors and the inverse of its derivative & \hyperref[s:match]{\S\ref*{s:match}} & \hyperref[e:F]{p.~\pageref*{e:F}}\\[4pt]
+\end{longtable}\endgroup
+\end{document}
